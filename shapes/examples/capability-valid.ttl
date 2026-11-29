@@ -1,5 +1,7 @@
 @prefix quechua: <https://scbrown.github.io/quechua/ns#> .
 @prefix schema: <https://schema.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex: <https://example.org/capability/> .
 
@@ -28,6 +30,7 @@ ex:bind-server a quechua:Bind ;
 ex:call-1 a quechua:CommandCall ;
     quechua:callsCommand ex:start ; quechua:underWarrant ex:warrant-1 ;
     quechua:callPayload ex:call-1-payload ;
+    rdfs:label "call-1" ; prov:wasGeneratedBy ex:episode-1 ;
     schema:expires "2026-11-28T00:00:00Z"^^xsd:dateTime .
 
 ex:call-2 a quechua:CommandCall ;
@@ -40,6 +43,6 @@ ex:receipt-1 a quechua:Receipt ;
 
 ex:receipt-2 a quechua:Receipt ;
     quechua:receiptFor ex:call-2 ; quechua:callOutcome "rejected" ;
-    quechua:rejectionReason "authorisation" ;
+    quechua:callRejectionReason "authorisation" ;
     quechua:assertedAt "2026-11-27T01:05:00Z"^^xsd:dateTime ;
     quechua:receivedAt "2026-11-27T01:05:01Z"^^xsd:dateTime .

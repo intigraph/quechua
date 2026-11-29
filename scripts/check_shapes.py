@@ -27,13 +27,14 @@ SCHEMA = Namespace("https://schema.org/")
 SOSA = Namespace("http://www.w3.org/ns/sosa/")
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 DCT = Namespace("http://purl.org/dc/terms/")
+PROV = Namespace("http://www.w3.org/ns/prov#")
 PUBLIC_CLASSES = {SCHEMA.Action, SCHEMA.SoftwareSourceCode, SOSA.Observation,
                   DCAT.Catalog, DCAT.Dataset, DCAT.DatasetSeries,
                   DCAT.Distribution, DCAT.DataService}
 # The Quipu engine's own namespace, for its derivation properties.
 QUIPU = Namespace("http://quipu.dev/ontology/")
 STABLE_NAMESPACE = "https://w3id.org/intigraph/quechua/ns#"
-ALLOWED = (NAMESPACE, STABLE_NAMESPACE, str(SH), str(RDF), str(RDFS), str(XSD), str(QUIPU), str(SCHEMA), str(SOSA), str(DCAT), str(DCT))
+ALLOWED = (NAMESPACE, STABLE_NAMESPACE, str(SH), str(RDF), str(RDFS), str(XSD), str(QUIPU), str(SCHEMA), str(SOSA), str(DCAT), str(DCT), str(PROV))
 # Public shapes must not carry private infrastructure names.
 FORBIDDEN = re.compile(
     r"\.(lan|svc|local|internal)\b|\b(10|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+",
@@ -46,12 +47,27 @@ FORBIDDEN = re.compile(
 WORK_ITEM = "work-item-valid.ttl"
 CAMAYOC = "camayoc-valid.ttl"
 ONTOLOGY = "ontology-valid.ttl"
-SHACL_SPARQL = (
-    SH.sparql, SH.SPARQLConstraint, SH.SPARQLTarget, SH.SPARQLTargetType, SH.target,
-    SH.select, SH.ask, SH.validator, SH.nodeValidator, SH.propertyValidator,
-    SH.SPARQLAskValidator, SH.SPARQLSelectValidator, SH.rule, SH.SPARQLRule,
-    SH.declare, SH.prefixes,
-)
+# SHACL core only. Every term below belongs to an extension Quipu refuses, so
+# a shapes file that mentions one, as predicate or object, is refused for that
+# family. The selftest injects each term on its own and requires its refusal.
+_SH = str(SH)
+NON_CORE = {
+    "SHACL-SPARQL": (
+        "sparql", "SPARQLConstraint", "SPARQLTarget", "SPARQLTargetType", "target",
+        "select", "ask", "validator", "nodeValidator", "propertyValidator",
+        "SPARQLAskValidator", "SPARQLSelectValidator", "declare", "prefixes",
+    ),
+    "SHACL-JS": (
+        "js", "JSConstraint", "jsLibrary", "JSLibrary", "jsLibraryURL",
+        "jsFunctionName", "JSFunction", "JSTarget", "JSTargetType", "JSValidator",
+        "JSRule", "JSExecutable",
+    ),
+    "SHACL-AF": (
+        "rule", "SPARQLRule", "TripleRule", "values", "expression", "filterShape",
+        "condition", "intersection", "union", "nodes",
+    ),
+}
+REFUSED = {URIRef(_SH + name): family for family, names in NON_CORE.items() for name in names}
 CAPABILITY = "capability-valid.ttl"
 CAP = Namespace("https://example.org/capability/")
 _CAPABILITY_CASES = (
@@ -59,15 +75,21 @@ _CAPABILITY_CASES = (
     ("command-unknown-reach", (CAP.start, Q.reach, Literal("act")), (CAP.start, Q.reach, Literal("effect")), Q.reach),
     ("command-bad-name", (CAP.start, Q.commandName, Literal("games.start")), (CAP.start, Q.commandName, Literal("start")), Q.commandName),
     ("act-without-undo", (CAP.start, Q.undoneBy, CAP.stop), None, None),
+    ("irreversible-with-undo", (CAP.stop, Q.irreversible, Literal(False)), (CAP.stop, Q.irreversible, Literal(True)), None),
     ("act-ungoverned", (CAP.start, Q.governedAt, Literal("PAG")), None, None),
     ("call-without-warrant", (CAP["call-1"], Q.underWarrant, CAP["warrant-1"]), None, Q.underWarrant),
     ("call-literal-warrant", (CAP["call-1"], Q.underWarrant, CAP["warrant-1"]), (CAP["call-1"], Q.underWarrant, Literal("warrant-1")), Q.underWarrant),
     ("call-open-envelope", (CAP["call-1"], Q.callPayload, CAP["call-1-payload"]), (CAP["call-1"], CAP.server, Literal("mc-1")), CAP.server),
+    # call-1 carries Quipu's write-path label and wasGeneratedBy and conforms;
+    # any other write-path-looking property is still refused by the envelope.
+    ("call-unadmitted-provenance", (CAP["call-1"], Q.callPayload, CAP["call-1-payload"]), (CAP["call-1"], PROV.wasAttributedTo, CAP.alice), PROV.wasAttributedTo),
+    ("call-two-labels", (CAP["call-1"], Q.callPayload, CAP["call-1-payload"]), (CAP["call-1"], RDFS.label, Literal("call-one")), RDFS.label),
+    ("call-literal-provenance", (CAP["call-1"], PROV.wasGeneratedBy, CAP["episode-1"]), (CAP["call-1"], PROV.wasGeneratedBy, Literal("episode-1")), PROV.wasGeneratedBy),
     ("call-literal-payload", (CAP["call-1"], Q.callPayload, CAP["call-1-payload"]), (CAP["call-1"], Q.callPayload, Literal("server=mc-1")), Q.callPayload),
     ("receipt-unknown-outcome", (CAP["receipt-1"], Q.callOutcome, Literal("asserted")), (CAP["receipt-1"], Q.callOutcome, Literal("done")), Q.callOutcome),
-    ("rejection-without-reason", (CAP["receipt-2"], Q.rejectionReason, Literal("authorisation")), None, None),
-    ("rejection-unknown-reason", (CAP["receipt-2"], Q.rejectionReason, Literal("authorisation")), (CAP["receipt-2"], Q.rejectionReason, Literal("timeout")), Q.rejectionReason),
-    ("assertion-with-reason", (CAP["receipt-1"], Q.callOutcome, Literal("asserted")), (CAP["receipt-1"], Q.rejectionReason, Literal("expiry")), None),
+    ("rejection-without-reason", (CAP["receipt-2"], Q.callRejectionReason, Literal("authorisation")), None, None),
+    ("rejection-unknown-reason", (CAP["receipt-2"], Q.callRejectionReason, Literal("authorisation")), (CAP["receipt-2"], Q.callRejectionReason, Literal("timeout")), Q.callRejectionReason),
+    ("assertion-with-reason", (CAP["receipt-1"], Q.callOutcome, Literal("asserted")), (CAP["receipt-1"], Q.callRejectionReason, Literal("expiry")), None),
     ("receipt-one-clock", (CAP["receipt-1"], Q.receivedAt, Literal("2026-11-27T01:00:02Z", datatype=XSD.dateTime)), None, Q.receivedAt),
     ("bind-double-dot", (CAP["bind-server"], Q.bindFrom, Literal("seed.subject")), (CAP["bind-server"], Q.bindFrom, Literal("seed.a..b")), Q.bindFrom),
     ("bind-trailing-dot", (CAP["bind-server"], Q.bindFrom, Literal("seed.subject")), (CAP["bind-server"], Q.bindFrom, Literal("seed.subject.")), Q.bindFrom),
@@ -351,14 +373,15 @@ def check_terms(path: Path, shapes: Graph, classes: set, properties: set, root: 
     if match := FORBIDDEN.search(text):
         raise ValueError(f"{path.name}: private name {match.group(0)!r}")
     shape_names = set(shapes.subjects(RDF.type, SH.NodeShape))
-    # SHACL core only: Quipu refuses SHACL-SPARQL, custom targets and
-    # validators, SHACL rules and SPARQL prefix declarations.
-    for refused in SHACL_SPARQL:
+    # SHACL core only: Quipu refuses SHACL-SPARQL (constraints, custom targets
+    # and validators, prefix declarations), SHACL-JS and the SHACL Advanced
+    # Features (rules and node expressions).
+    for refused, family in REFUSED.items():
         if (None, refused, None) in shapes or (None, None, refused) in shapes:
-            raise ValueError(f"{path.name}: SHACL-SPARQL is refused: {refused}")
+            raise ValueError(f"{path.name}: {family} is refused (SHACL core only): {refused}")
     with (root / "vocab/SOURCES.tsv").open() as handle:
         rows = csv.DictReader((line for line in handle if not line.startswith("#")), delimiter="\t")
-        sources = [row for row in rows if row["prefix"] in {"schema", "sosa", "dcat", "dcterms"}]
+        sources = [row for row in rows if row["prefix"] in {"schema", "sosa", "dcat", "dcterms", "prov"}]
     public_terms = set()
     for source in sources:
         public_terms.update((root / "vocab" / f"{source['name']}.terms").read_text().split())
@@ -371,7 +394,7 @@ def check_terms(path: Path, shapes: Graph, classes: set, properties: set, root: 
                 raise ValueError(
                     f"{path.name}: IRI outside the allowed namespaces: {term}"
                 )
-            if isinstance(term, URIRef) and str(term).startswith((str(SCHEMA), str(SOSA), str(DCAT), str(DCT))) and str(term) not in public_terms:
+            if isinstance(term, URIRef) and str(term).startswith((str(SCHEMA), str(SOSA), str(DCAT), str(DCT), str(PROV))) and str(term) not in public_terms:
                 raise ValueError(f"{path.name}: term not defined by pinned public vocabulary: {term}")
     for cls in set(shapes.objects(None, SH.targetClass)) | set(
         shapes.objects(None, SH["class"])
@@ -497,7 +520,9 @@ def selftest(root: Path) -> None:
                 print(f"Rejected invalid shapes: {name}")
             else:
                 raise ValueError(f"control {name} was accepted")
-    # SHACL-SPARQL controls: each must be refused for that reason, not another.
+    # Non-core SHACL controls: each must be refused for its family, not another
+    # reason. The realistic ones first, then every refused term on its own, so
+    # dropping any one term from NON_CORE fails here.
     capability = root / "shapes" / "capability.shapes.ttl"
     base = capability.read_text()
     sparql_mutations = (
@@ -507,16 +532,32 @@ def selftest(root: Path) -> None:
         ("select-validator", 'quechua:CommandShape sh:nodeValidator [ a sh:SPARQLSelectValidator ] .'),
         ("sparql-rule", 'quechua:CommandShape sh:rule [ a sh:SPARQLRule ; sh:construct "CONSTRUCT { } WHERE { }" ] .'),
         ("sparql-prefixes", 'quechua:CommandShape sh:prefixes quechua:CommandShape . quechua:CommandShape sh:declare [ sh:prefix "q" ] .'),
+        ("js-constraint", 'quechua:CommandShape sh:js [ a sh:JSConstraint ; sh:jsFunctionName "check" ; sh:jsLibrary [ sh:jsLibraryURL "lib.js"^^xsd:anyURI ] ] .'),
+        ("af-triple-rule", 'quechua:CommandShape sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate quechua:reach ; sh:object "read" ] .'),
+        ("af-node-expression", 'quechua:CommandShape sh:property [ sh:path quechua:reach ; sh:values [ sh:filterShape quechua:CommandShape ; sh:nodes sh:this ] ] .'),
+        ("af-expression-constraint", 'quechua:CommandShape sh:expression [ sh:union ( [ sh:intersection ( sh:this ) ] ) ] .'),
     )
+    expected = {}
+    for term, family in REFUSED.items():
+        local = str(term)[len(_SH):]
+        if local[0].isupper():
+            expected["term-" + local] = (family, term, f"quechua:CommandShape quechua:reach [ a sh:{local} ] .")
+        else:
+            expected["term-" + local] = (family, term, f'quechua:CommandShape sh:{local} "x" .')
     for name, extra in sparql_mutations:
+        expected[name] = (None, None, extra)
+    for name, (family, term, extra) in expected.items():
         with tempfile.TemporaryDirectory(prefix="quechua-shapes-") as tmp:
             scratch = Path(tmp) / capability.name
             scratch.write_text(base + "\n" + extra + "\n")
             try:
                 check_terms(scratch, Graph().parse(scratch), classes, properties, root)
             except ValueError as error:
-                if "SHACL-SPARQL is refused" not in str(error):
+                message = str(error)
+                if "is refused (SHACL core only)" not in message:
                     raise ValueError(f"control {name} was refused for another reason: {error}")
+                if family is not None and not message.endswith(f"{family} is refused (SHACL core only): {term}"):
+                    raise ValueError(f"control {name} was refused for another term: {error}")
                 print(f"Rejected invalid shapes: {name}")
             else:
                 raise ValueError(f"control {name} was accepted")
@@ -540,7 +581,7 @@ def selftest(root: Path) -> None:
                     print(f"Rejected invalid shapes: {name}")
                 else:
                     raise ValueError(f"control {name} was accepted")
-    print(f"{len(mutations)} existing invalid-shapes controls rejected; {len(sparql_mutations)} SHACL-SPARQL controls rejected; public catalog controls checked")
+    print(f"{len(mutations)} existing invalid-shapes controls rejected; {len(expected)} non-core SHACL controls rejected ({len(REFUSED)} terms one by one); public catalog controls checked")
 
 
 if __name__ == "__main__":

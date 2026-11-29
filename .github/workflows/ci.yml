@@ -40,6 +40,8 @@ jobs:
         run: uv run --locked --script scripts/check_scheduled_jobs.py
       - name: Validate closed feedback profile and refusal controls
         run: uv run --locked --script scripts/check_feedback_profile.py
+      - name: Validate capability admission profile and source parity
+        run: uv run --locked --script scripts/check_capability_profile.py
       - name: Validate opt-in data catalog and exact admission controls
         run: uv run --locked --script scripts/check_data_catalog.py
 

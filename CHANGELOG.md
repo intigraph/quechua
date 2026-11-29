@@ -10,6 +10,14 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.15.0](https://github.com/intigraph/quechua/compare/v0.14.0...v0.15.0) (2026-11-28)
+
+
+### Features
+
+* **feedback:** add closed grouped feedback profile ([7235694](https://github.com/intigraph/quechua/commit/72356945989be86c79f089d3464f3756c7636093))
+* **feedback:** add closed grouped feedback profile ([40f66a5](https://github.com/intigraph/quechua/commit/40f66a56998d80a914a744ed886b410a5a4d3bd1))
+
 ## [0.14.0](https://github.com/intigraph/quechua/compare/v0.13.0...v0.14.0) (2026-11-27)
 
 

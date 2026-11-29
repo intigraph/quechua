@@ -10,6 +10,14 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.15.1](https://github.com/intigraph/quechua/compare/v0.15.0...v0.15.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **capability:** admit write-path triples on calls, split callRejectionReason, refuse non-core SHACL ([1178233](https://github.com/intigraph/quechua/commit/117823383822a6a1d409f687c595cebc2c9bda15))
+* **capability:** admit write-path triples on calls, split callRejectionReason, refuse non-core SHACL ([d1fcf8f](https://github.com/intigraph/quechua/commit/d1fcf8f5e8995476f4be27a109a7e15cc4375df6))
+
 ## [0.15.0](https://github.com/intigraph/quechua/compare/v0.14.0...v0.15.0) (2026-11-28)
 
 

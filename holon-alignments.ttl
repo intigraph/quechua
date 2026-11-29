@@ -14,4 +14,8 @@
 
 quechua:Command skos:closeMatch td:ActionAffordance .
 
+# Close, not exact: a Holon CommandEvent carries its actor, a CommandCall does
+# not. The caller is reached through quechua:underWarrant, so the warrant stays
+# the one source of truth for identity, and the call envelope admits only the
+# triples Quipu's write path adds (rdfs:label, prov:wasGeneratedBy).
 quechua:CommandCall skos:closeMatch hev:CommandEvent .

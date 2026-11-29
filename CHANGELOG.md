@@ -10,6 +10,14 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.16.0](https://github.com/intigraph/quechua/compare/v0.15.1...v0.16.0) (2026-11-29)
+
+
+### Features
+
+* **capability:** publish exact admission profile for proposal 68 ([09080a2](https://github.com/intigraph/quechua/commit/09080a24815c65e5ab81bff252ba8e93cd078460))
+* **capability:** publish exact admission profile with drift checks ([e9e1422](https://github.com/intigraph/quechua/commit/e9e14225ee3de754c9b110e9814cd580f1d85c6d))
+
 ## [0.15.1](https://github.com/intigraph/quechua/compare/v0.15.0...v0.15.1) (2026-11-29)
 
 

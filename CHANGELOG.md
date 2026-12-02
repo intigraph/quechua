@@ -10,6 +10,15 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [Unreleased]
+
+### Added
+
+- Governed agent type and workflow recruitment vocabulary: execution bounds,
+  capability and verdict profiles, step performer, and firing depth/version.
+- Reaction workflow assignment preserves Policy uses through a shared Plan domain.
+- Opt-in recruitment admission profile; loading definitions grants no runtime authority.
+
 ## [0.16.0](https://github.com/intigraph/quechua/compare/v0.15.1...v0.16.0) (2026-11-29)
 
 

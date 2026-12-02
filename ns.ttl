@@ -167,7 +167,7 @@
 <https://scbrown.github.io/quechua/ns#appliesTo> a rdf:Property ; rdfs:label "appliesTo" .
 <https://scbrown.github.io/quechua/ns#applies_to> a rdf:Property ; rdfs:label "applies_to" .
 <https://scbrown.github.io/quechua/ns#assertedAt> a rdf:Property ; rdfs:label "assertedAt" .
-<https://scbrown.github.io/quechua/ns#assignsWorkflow> a rdf:Property ; rdfs:label "assignsWorkflow" .
+<https://scbrown.github.io/quechua/ns#assignsWorkflow> a rdf:Property ; rdfs:label "assignsWorkflow" ; rdfs:comment "The workflow assigned by a Policy or recruited by a Reaction. The shared Plan domain preserves Policy uses and includes Reaction; this link does not enable a reaction." ; rdfs:domain <http://www.w3.org/ns/prov#Plan> ; rdfs:range <https://scbrown.github.io/quechua/ns#WorkflowDefinition> .
 <https://scbrown.github.io/quechua/ns#atStep> a rdf:Property ; rdfs:label "atStep" .
 <https://scbrown.github.io/quechua/ns#attestationSignature> a rdf:Property ; rdfs:label "attestationSignature" .
 <https://scbrown.github.io/quechua/ns#attests> a rdf:Property ; rdfs:label "attests" .
@@ -489,3 +489,13 @@
 <https://scbrown.github.io/quechua/ns#AdmissionPolicy> a rdfs:Class ; rdfs:label "AdmissionPolicy" .
 <https://scbrown.github.io/quechua/ns#refines> a rdf:Property ; rdfs:label "refines" .
 <https://scbrown.github.io/quechua/ns#contradicts> a rdf:Property ; rdfs:label "contradicts" .
+
+<https://scbrown.github.io/quechua/ns#AgentType> a rdfs:Class ; rdfs:label "AgentType" ; rdfs:comment "A governed specification of an agent role, its execution bounds, capability profile and report vocabulary; not an agent instance." .
+<https://scbrown.github.io/quechua/ns#harness> a rdf:Property ; rdfs:label "harness" ; rdfs:comment "An allowed execution harness for an AgentType or WorkflowDefinition. Omission uses the deployment default." ; rdfs:domain <http://www.w3.org/ns/prov#Plan> ; rdfs:range <http://www.w3.org/2001/XMLSchema#string> .
+<https://scbrown.github.io/quechua/ns#turnBudget> a rdf:Property ; rdfs:label "turnBudget" ; rdfs:comment "Default maximum turns for an AgentType or WorkflowDefinition; deployments may tighten this bound." ; rdfs:domain <http://www.w3.org/ns/prov#Plan> ; rdfs:range <http://www.w3.org/2001/XMLSchema#positiveInteger> .
+<https://scbrown.github.io/quechua/ns#lifetimeSeconds> a rdf:Property ; rdfs:label "lifetimeSeconds" ; rdfs:comment "Default lifetime bound in seconds for an AgentType or WorkflowDefinition; deployments may tighten this bound." ; rdfs:domain <http://www.w3.org/ns/prov#Plan> ; rdfs:range <http://www.w3.org/2001/XMLSchema#positiveInteger> .
+<https://scbrown.github.io/quechua/ns#capabilityProfile> a rdf:Property ; rdfs:label "capabilityProfile" ; rdfs:comment "The SHACL profile describing capabilities admitted for this agent type. This reference grants no authority." ; rdfs:domain <https://scbrown.github.io/quechua/ns#AgentType> ; rdfs:range <http://www.w3.org/ns/shacl#NodeShape> .
+<https://scbrown.github.io/quechua/ns#verdictShape> a rdf:Property ; rdfs:label "verdictShape" ; rdfs:comment "The report shape, including allowed verdict words and required fields, for an AgentType or WorkflowDefinition." ; rdfs:domain <http://www.w3.org/ns/prov#Plan> ; rdfs:range <http://www.w3.org/ns/shacl#NodeShape> .
+<https://scbrown.github.io/quechua/ns#stepPerformer> a rdf:Property ; rdfs:label "stepPerformer" ; rdfs:comment "The agent type required by a workflow Step or Transition. Actual execution attribution uses prov:wasAssociatedWith." ; rdfs:domain <http://www.w3.org/ns/prov#Entity> ; rdfs:range <https://scbrown.github.io/quechua/ns#AgentType> .
+<https://scbrown.github.io/quechua/ns#causalDepth> a rdf:Property ; rdfs:label "causalDepth" ; rdfs:comment "Causal recruitment depth of a firing. The runtime computes and enforces its depth limit." ; rdfs:domain <https://scbrown.github.io/quechua/ns#ReactionFiring> ; rdfs:range <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+<https://scbrown.github.io/quechua/ns#focusVersion> a rdf:Property ; rdfs:label "focusVersion" ; rdfs:comment "Exact version of the focus observed by this firing, such as a pull request head commit hash; used with reaction and focus for deduplication." ; rdfs:domain <https://scbrown.github.io/quechua/ns#ReactionFiring> ; rdfs:range <http://www.w3.org/2001/XMLSchema#string> .

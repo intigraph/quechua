@@ -151,3 +151,4 @@ GovernedMoneyMovement	KEEP	subClassOf	schema:MoneyTransfer	governed parent class
 GovernedOutsideParty	KEEP	subClassOf	prov:Agent	governed parent class: a policy targets it and a new kind subclasses it
 GovernedPerson	KEEP	subClassOf	schema:Person	governed parent class: a policy targets it and a new kind subclasses it
 GovernedSchedule	KEEP	subClassOf	schema:Schedule	governed parent class: a policy targets it and a new kind subclasses it
+AgentType	KEEP	subClassOf	prov:Plan	governed agent role specification

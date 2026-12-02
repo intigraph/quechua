@@ -24,7 +24,8 @@ ONTOLOGY = URIRef("https://scbrown.github.io/quechua/ns")
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 FILES = ("ns.ttl", "ns.html", "index.html", ".nojekyll", "CHANGELOG.md")
 # The only annotations a declaration may carry beyond its type and label.
-DEPRECATION = {OWL.deprecated, DCTERMS.isReplacedBy, RDFS.comment}
+DEPRECATION = {OWL.deprecated, DCTERMS.isReplacedBy}
+METADATA = {RDFS.comment, RDFS.domain, RDFS.range}
 
 
 def catalog_version(graph: Graph) -> str:
@@ -93,8 +94,16 @@ def validate_catalog(root: Path) -> tuple[int, int, str]:
         if set(graph.objects(subject, RDFS.label)) != {Literal(local)}:
             raise ValueError(f"expected exactly one local-name label for {subject}")
         predicates = set(graph.predicates(subject))
-        if not predicates <= {RDF.type, RDFS.label} | DEPRECATION:
+        if not predicates <= {RDF.type, RDFS.label} | DEPRECATION | METADATA:
             raise ValueError(f"unexpected predicate in declaration catalog: {subject}")
+        for predicate in (RDFS.domain, RDFS.range):
+            values = list(graph.objects(subject, predicate))
+            if len(values) > 1 or any(not isinstance(v, URIRef) for v in values):
+                raise ValueError(f"expected one IRI for domain/range: {subject}")
+            if values and RDF.Property not in kinds:
+                raise ValueError(f"domain/range requires a property: {subject}")
+        if any(not isinstance(v, Literal) for v in graph.objects(subject, RDFS.comment)):
+            raise ValueError(f"comment must be a literal: {subject}")
         # A deprecated term keeps its declaration and says so exactly once; a
         # replacement or note appears only on a deprecated term (scripts/trim.py).
         if predicates & DEPRECATION:
@@ -126,6 +135,9 @@ def validate_catalog(root: Path) -> tuple[int, int, str]:
 def selftest(root: Path) -> None:
     """Mutate disposable copies; every bad catalog must fail the same validator."""
     mutations = (
+        ("literal-domain", "ns.ttl", lambda text: text + '\nquechua:turnBudget rdfs:domain "Plan" .'),
+        ("class-domain", "ns.ttl", lambda text: text + '\nquechua:AgentType rdfs:domain quechua:Step .'),
+        ("iri-comment", "ns.ttl", lambda text: text + '\nquechua:AgentType rdfs:comment quechua:Step .'),
         ("empty", "ns.ttl", lambda _: ""),
         (
             "no-version",

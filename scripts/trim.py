@@ -170,7 +170,9 @@ def validate(root: Path) -> tuple[int, int, int]:
     notes, align = expected(rows, vocab)
     actual = Graph()
     for triple in catalog.triples((None, None, None)):
-        if triple[1] in (OWL.deprecated, DCTERMS.isReplacedBy, RDFS.comment):
+        if triple[1] in (OWL.deprecated, DCTERMS.isReplacedBy) or (
+            triple[1] == RDFS.comment and rows[str(triple[0])[len(NAMESPACE):]]["decision"] != "KEEP"
+        ):
             actual.add(triple)
     if set(actual) != set(notes):
         raise ValueError(
@@ -202,13 +204,17 @@ def write(root: Path) -> None:
     for line in text.split("\n"):
         match = re.match(rf'^<{re.escape(NAMESPACE)}([^>]+)> a (rdfs:Class|rdf:Property) ; rdfs:label "[^"]*"', line)
         if match and match.group(1) in rows:
+            original = line
             line = line[: match.end()]
             row = rows[match.group(1)]
             if row["decision"] == "DROP":
                 line += f' ; owl:deprecated true ; dcterms:isReplacedBy <{resolve(row["target"], vocab)}>'
             elif row["decision"] == "INFRA":
                 line += f' ; owl:deprecated true ; rdfs:comment "{INFRA_COMMENT}"'
-            line += " ."
+            if row["decision"] == "KEEP":
+                line = original
+            else:
+                line += " ."
         lines.append(line)
     (root / "ns.ttl").write_text("\n".join(lines))
 

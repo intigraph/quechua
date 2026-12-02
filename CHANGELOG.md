@@ -10,6 +10,13 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.17.0](https://github.com/intigraph/quechua/compare/v0.16.0...v0.17.0) (2026-12-02)
+
+
+### Features
+
+* **recruitment:** propose governed agent type vocabulary ([#64](https://github.com/intigraph/quechua/issues/64)) ([a4ccf06](https://github.com/intigraph/quechua/commit/a4ccf062ec011f4bd78dd1b9d5afe502268edaf8))
+
 ## [Unreleased]
 
 ### Added

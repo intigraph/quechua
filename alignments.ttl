@@ -13,7 +13,6 @@
 
 quechua:AdmissionPolicy rdfs:subClassOf odrl:Policy .
 
-quechua:AgentType rdfs:subClassOf prov:Plan .
 
 quechua:Bind rdfs:subClassOf prov:Entity .
 
@@ -117,7 +116,6 @@ quechua:refines rdfs:subPropertyOf prov:wasRevisionOf .
 
 quechua:result skos:closeMatch sosa:hasResult .
 
-quechua:stepPerformer skos:closeMatch prov:wasAssociatedWith .
 
 quechua:triggered_by rdfs:subPropertyOf prov:wasInformedBy .
 

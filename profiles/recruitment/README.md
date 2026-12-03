@@ -1,14 +1,23 @@
-# Recruitment vocabulary proposal
+# Accepted recruitment admission profile
 
-Quipu proposal **80** is pending explicit approval for the deployment projection
-of this artifact. It has not been accepted or served. Acceptance must be followed
-by a vocabulary read-back; no instances were written by this change.
+`shapes.ttl` is byte-identical to Quipu's served `workflow-recruitment` set
+accepted through proposal **80**. A read-back with
+`POST /shapes {"action":"get","name":"workflow-recruitment"}` on 2026-12-03
+returned `loaded_at: 2026-12-02T23:40:05Z`, 113 triples, and SHA-256
+`726d261f43142ed9db709c62d7cd29f9837460c6b94782ab36fd106b451f8bca`.
+The original header is retained because it is part of the served bytes; its
+proposal wording describes the artifact's origin, not its current acceptance.
 
-`shapes.ttl` is an opt-in proposal artifact, not a served schema or permission to
-recruit an agent. It carries the stable namespace declarations and additive
-SHACL constraints. Submit it through the receiving store's governed schema
-proposal path; an authorized approver must accept it. Verify the served
-vocabulary afterward before writing any instances using the new terms.
+All recruitment identifiers in this profile use
+`http://aegis.gastown.local/ontology/` (the file spells its prefix `q:`).
+The Quechua namespace rewrite in #64 was **UNACCEPTED**. Its new declarations
+and alignments have been removed from the legacy and stable catalogs. The
+pre-existing Quechua `assignsWorkflow` declaration remains independent of the
+accepted `aegis:assignsWorkflow`; no equivalence or namespace migration is implied.
+No instances or receiving-store schema were changed by this repository fix.
+
+Acceptance grants no permission to recruit an agent. Capability and verdict
+profile references must still be resolved and validated by the receiving deployment.
 
 `AgentType` describes a role, rather than an executing agent. It is a `prov:Plan`.
 The execution bounds, capability profile and verdict shape must be explicit.
@@ -35,8 +44,8 @@ observed focus version, such as a commit hash. These fields and step performers
 are optional on existing records. The runtime owns causal-depth computation,
 limits, deduplication and cooldowns; this profile does not activate them.
 
-Run `uv run --locked --script scripts/check_recruitment_profile.py` for declaration
-parity, compatibility and refusal controls. Fixtures are validated offline only.
-A deployment retaining existing namespace identifiers may project the stable
-namespace to its configured namespace in a separately reviewed proposal; record
-the exact transformation and digest rather than migrating instance identifiers.
+Run `uv run --locked --script scripts/check_recruitment_profile.py` for the
+proposal-80 byte pin, namespace separation, compatibility and refusal controls.
+Fixtures are validated offline only. Do not rewrite identifiers or reserialize
+the served profile: intentional changes require a separately accepted artifact
+and an explicit update of the pinned digest.

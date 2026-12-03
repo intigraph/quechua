@@ -19,12 +19,16 @@ here, and each release publishes that section as its notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Recruitment profile now preserves the exact served proposal-80 bytes and
+  `aegis:` identifiers, guarded by a pinned SHA-256 in CI. Remove the unaccepted
+  Quechua recruitment declarations and alignments from both catalogs; preserve
+  the pre-existing Quechua `assignsWorkflow` declaration.
+
 ### Added
 
-- Governed agent type and workflow recruitment vocabulary: execution bounds,
-  capability and verdict profiles, step performer, and firing depth/version.
-- Reaction workflow assignment preserves Policy uses through a shared Plan domain.
-- Opt-in recruitment admission profile; loading definitions grants no runtime authority.
+- Exact accepted recruitment admission profile; loading definitions grants no runtime authority.
 
 ## [0.16.0](https://github.com/intigraph/quechua/compare/v0.15.1...v0.16.0) (2026-11-29)
 

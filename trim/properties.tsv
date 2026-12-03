@@ -332,11 +332,3 @@ rejectionReason	KEEP	none		free-text reason a grouped feedback call was rejected
 runsVia	KEEP	none		the dispatcher or endpoint that executes a Command
 undoneBy	KEEP	none		the Command that undoes this one
 underWarrant	KEEP	none		the warrant (an IRI) a CommandCall was made under
-harness	KEEP	none		workflow recruitment specification
-turnBudget	KEEP	none		workflow recruitment specification
-lifetimeSeconds	KEEP	none		workflow recruitment specification
-capabilityProfile	KEEP	none		workflow recruitment specification
-verdictShape	KEEP	none		workflow recruitment specification
-stepPerformer	KEEP	closeMatch	prov:wasAssociatedWith	workflow recruitment specification
-causalDepth	KEEP	none		workflow recruitment specification
-focusVersion	KEEP	none		workflow recruitment specification

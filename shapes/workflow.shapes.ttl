@@ -1,0 +1,102 @@
+# Shuttle v0.12.0 workflow admission. See docs/workflow-shapes.md.
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix shapes: <https://scbrown.github.io/quechua/ns#> .
+@prefix qp: <https://w3id.org/intigraph/quipu/ns#> .
+@prefix core: <https://w3id.org/intigraph/camayoc/core/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+shapes:ShuttleDefinitionShape a sh:NodeShape ;
+    sh:targetClass q:WorkflowDefinition, qp:WorkflowDefinition ;
+    sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:hasStep ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttleStepShape a sh:NodeShape ;
+    sh:targetClass qp:WorkflowStep ;
+    sh:property [ sh:path rdf:value ; sh:datatype xsd:string ] .
+
+shapes:ShuttleRunShape a sh:NodeShape ;
+    sh:targetClass q:WorkflowRun, qp:WorkflowRun ;
+    sh:property [ sh:path core:runOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path core:currentState ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path core:createdAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:signature ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path rdf:value ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:sourceKind ; sh:maxCount 1 ; sh:in ("observed" "declared" "inferred") ] .
+
+shapes:ShuttleUnpinnedRunShape a sh:NodeShape ;
+    sh:targetClass qp:WorkflowRun ;
+    sh:property [ sh:path core:sourceKind ; sh:minCount 1 ] .
+
+shapes:ShuttleTransitionShape a sh:NodeShape ;
+    sh:targetClass q:TransitionEvent, qp:TransitionEvent ;
+    sh:property [ sh:path core:inRun ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path core:atStep ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path core:fromState ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:toState ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:performedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path core:signature ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+shapes:ShuttleVerifierShape a sh:NodeShape ;
+    sh:targetClass qp:VerifierRegistration ;
+    sh:property [ sh:path core:verifier ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path core:attests ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path core:publicKey ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertyhasStepShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:hasStep ;
+    sh:property [ sh:path core:hasStep ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertyrunOfShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:runOf ;
+    sh:property [ sh:path core:runOf ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertycurrentStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:currentState ;
+    sh:property [ sh:path core:currentState ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertycreatedAtShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:createdAt ;
+    sh:property [ sh:path core:createdAt ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertysourceKindShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:sourceKind ;
+    sh:property [ sh:path core:sourceKind ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertyinRunShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:inRun ;
+    sh:property [ sh:path core:inRun ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertyatStepShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:atStep ;
+    sh:property [ sh:path core:atStep ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertyfromStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:fromState ;
+    sh:property [ sh:path core:fromState ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertytoStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:toState ;
+    sh:property [ sh:path core:toState ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertyperformedByShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:performedBy ;
+    sh:property [ sh:path core:performedBy ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertysignatureShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:signature ;
+    sh:property [ sh:path core:signature ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertyverifierShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:verifier ;
+    sh:property [ sh:path core:verifier ; sh:datatype xsd:string ] .
+
+shapes:ShuttlePropertyattestsShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:attests ;
+    sh:property [ sh:path core:attests ; sh:nodeKind sh:IRI ] .
+
+shapes:ShuttlePropertypublicKeyShape a sh:NodeShape ;
+    sh:targetSubjectsOf core:publicKey ;
+    sh:property [ sh:path core:publicKey ; sh:datatype xsd:string ] .
+

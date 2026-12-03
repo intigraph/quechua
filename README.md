@@ -109,6 +109,8 @@ when.
 ## Contributing
 
 See the repository tests and documentation checks before submitting a change.
+Workflow admission targets, producer compatibility and regeneration instructions
+are documented in [Workflow shapes](docs/workflow-shapes.md).
 
 ## 📜 License
 

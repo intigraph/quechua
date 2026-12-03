@@ -9,6 +9,7 @@
 
 import argparse
 import csv
+import json
 import re
 import tempfile
 from pathlib import Path
@@ -373,6 +374,12 @@ def check_terms(path: Path, shapes: Graph, classes: set, properties: set, root: 
     if match := FORBIDDEN.search(text):
         raise ValueError(f"{path.name}: private name {match.group(0)!r}")
     shape_names = set(shapes.subjects(RDF.type, SH.NodeShape))
+    # Exact producer-owned terms, not an unrestricted foreign namespace.
+    owner_path = root / "tests/fixtures/shuttle-v0.12.0/owners.json"
+    owners = json.loads(owner_path.read_text())["owners"]
+    owned = {URIRef(owner + name) for name, owner in owners.items()}
+    owned_classes = {URIRef(owner + name) for name, owner in owners.items()
+                     if owner == "https://w3id.org/intigraph/quipu/ns#"}
     # SHACL core only: Quipu refuses SHACL-SPARQL (constraints, custom targets
     # and validators, prefix declarations), SHACL-JS and the SHACL Advanced
     # Features (rules and node expressions).
@@ -390,7 +397,7 @@ def check_terms(path: Path, shapes: Graph, classes: set, properties: set, root: 
             if isinstance(term, URIRef) and str(term).startswith(STABLE_NAMESPACE):
                 if URIRef(str(term).replace(STABLE_NAMESPACE, NAMESPACE, 1)) not in classes | properties:
                     raise ValueError(f"{path.name}: undeclared stable term: {term}")
-            if isinstance(term, URIRef) and not str(term).startswith(ALLOWED):
+            if isinstance(term, URIRef) and not str(term).startswith(ALLOWED) and term not in owned:
                 raise ValueError(
                     f"{path.name}: IRI outside the allowed namespaces: {term}"
                 )
@@ -399,7 +406,8 @@ def check_terms(path: Path, shapes: Graph, classes: set, properties: set, root: 
     for cls in set(shapes.objects(None, SH.targetClass)) | set(
         shapes.objects(None, SH["class"])
     ):
-        if cls not in classes and cls not in PUBLIC_CLASSES:
+        legacy_cls = URIRef(str(cls).replace(STABLE_NAMESPACE, NAMESPACE, 1))
+        if legacy_cls not in classes and cls not in PUBLIC_CLASSES and cls not in owned_classes:
             raise ValueError(f"{path.name}: class not declared in ns.ttl: {cls}")
     for prop in set(shapes.objects(None, SH.path)) | set(
         shapes.objects(None, SH.targetSubjectsOf)
@@ -457,6 +465,9 @@ def check_examples(shapes: Graph, examples: Path) -> int:
 
 
 def check(root: Path) -> None:
+    from check_workflow_shapes import check as check_workflows
+
+    check_workflows(root)
     classes, properties = load_catalog(root)
     shapes = Graph()
     files = sorted((root / "shapes").glob("*.shapes.ttl"))

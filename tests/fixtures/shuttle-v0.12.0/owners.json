@@ -1,0 +1,26 @@
+{
+  "commit": "12d6ea1f0374d8de60b4d6e32e7fa44a9f52c138",
+  "owners": {
+    "TransitionEvent": "https://w3id.org/intigraph/quipu/ns#",
+    "VerifierRegistration": "https://w3id.org/intigraph/quipu/ns#",
+    "WorkflowDefinition": "https://w3id.org/intigraph/quipu/ns#",
+    "WorkflowRun": "https://w3id.org/intigraph/quipu/ns#",
+    "WorkflowStep": "https://w3id.org/intigraph/quipu/ns#",
+    "atStep": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "attests": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "createdAt": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "currentState": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "fromState": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "hasStep": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "inRun": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "performedBy": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "publicKey": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "runOf": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "signature": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "sourceKind": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "toState": "https://w3id.org/intigraph/camayoc/core/ns#",
+    "verifier": "https://w3id.org/intigraph/camayoc/core/ns#"
+  },
+  "source": "https://github.com/intigraph/shuttle/tree/v0.12.0",
+  "vocabulary_sha256": "b3f704df0ea612a75686800a3a239d9cef8efb2e252eee569ea81b8434caab92"
+}

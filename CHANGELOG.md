@@ -10,6 +10,13 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.17.1](https://github.com/intigraph/quechua/compare/v0.17.0...v0.17.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **recruitment:** preserve accepted proposal 80 profile bytes ([#66](https://github.com/intigraph/quechua/issues/66)) ([065210b](https://github.com/intigraph/quechua/commit/065210bbc816b8f890cdb6739ee9b49579540ee8))
+
 ## [0.17.0](https://github.com/intigraph/quechua/compare/v0.16.0...v0.17.0) (2026-12-02)
 
 

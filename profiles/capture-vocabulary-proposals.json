@@ -1,0 +1,39 @@
+[
+  {
+    "proposal": 69,
+    "shape_sha256": "d0a0317b90a3d8cb629b521b62d9d0fbf2615fc21adb46ccb9537cb5a4ea4154",
+    "terms": [
+      "q:OperationalFact"
+    ]
+  },
+  {
+    "proposal": 74,
+    "shape_sha256": "4cbc5f96b4f15d8f17bdd5f77e3fdea6b18d0e8575d4fe2524a40d41a31f0f3a",
+    "terms": [
+      "q:Directive",
+      "q:verbatimText"
+    ]
+  },
+  {
+    "proposal": 71,
+    "shape_sha256": "cf59fc24e1b519d3bb49971d9a99f14e3e84e591ff5853b39a3583ea6bc6fdf4",
+    "terms": [
+      "q:Decision"
+    ]
+  },
+  {
+    "proposal": 72,
+    "shape_sha256": "c28479822dbc814a28151fc673740bc9c8b145a0e3422126ebbf1f4d2add1fb8",
+    "terms": [
+      "q:Observation"
+    ]
+  },
+  {
+    "proposal": 75,
+    "shape_sha256": "50ee090fe63791832edfdc4177be200b6d02fc6d02d025a36fb07c326c44112a",
+    "terms": [
+      "q:WorkItem",
+      "q:aboutWorkItem"
+    ]
+  }
+]

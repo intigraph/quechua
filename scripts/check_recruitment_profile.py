@@ -3,13 +3,15 @@
 # dependencies = ["rdflib==7.1.4", "pyshacl==0.30.1"]
 # ///
 """Check recruitment declarations and additive admission/refusal boundaries offline."""
+from hashlib import sha256
 from pathlib import Path
-from rdflib import Graph, Namespace, RDF, RDFS, Literal
+from rdflib import Graph, Namespace, RDF, Literal
 from rdflib.namespace import XSD
 from pyshacl import validate
 
 ROOT = Path(__file__).resolve().parents[1]
-Q = Namespace('https://w3id.org/intigraph/quechua/ns#')
+Q = Namespace('http://aegis.gastown.local/ontology/')
+STABLE = Namespace('https://w3id.org/intigraph/quechua/ns#')
 OLD = Namespace('https://scbrown.github.io/quechua/ns#')
 EX = Namespace('https://example.org/')
 TERMS = ('AgentType', 'harness', 'turnBudget', 'lifetimeSeconds',
@@ -17,14 +19,24 @@ TERMS = ('AgentType', 'harness', 'turnBudget', 'lifetimeSeconds',
          'focusVersion', 'assignsWorkflow')
 
 
+# Proposal 80: profiles/recruitment/README.md records the served read-back.
+# Pin bytes as well as RDF semantics: a namespace rewrite must fail CI.
+SERVED_SHA256 = '726d261f43142ed9db709c62d7cd29f9837460c6b94782ab36fd106b451f8bca'
+
+
 def check():
+    assert sha256((ROOT / 'profiles/recruitment/shapes.ttl').read_bytes()).hexdigest() == SERVED_SHA256, 'proposal 80 served bytes drifted'
     shapes = Graph().parse(ROOT / 'profiles/recruitment/shapes.ttl')
-    catalog = Graph().parse(ROOT / 'ns-stable.ttl')
-    for name in TERMS:
-        for predicate in (RDF.type, RDFS.label, RDFS.comment, RDFS.domain, RDFS.range):
-            assert set(shapes.objects(Q[name], predicate)) == set(catalog.objects(Q[name], predicate)), (name, predicate)
+    assert len(shapes) == 113
+    for filename, namespace in (('ns.ttl', OLD), ('ns-stable.ttl', STABLE)):
+        catalog = Graph().parse(ROOT / filename)
+        for name in TERMS:
+            if name != 'assignsWorkflow':  # This declaration predates proposal 80.
+                assert not list(catalog.triples((namespace[name], None, None))), name
+    for namespace in (OLD, STABLE):
+        assert not any(str(node).startswith(str(namespace)) for triple in shapes for node in triple)
     data = Graph().parse(data='''
-        @prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+        @prefix q: <http://aegis.gastown.local/ontology/> .
         @prefix x: <https://example.org/> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -62,7 +74,7 @@ def check():
     for t in data: changed.add(t)
     changed.remove((EX.step, RDF.type, Q.Transition))
     assert not conforms(changed)
-    print('PASS recruitment declaration parity, valid data, legacy Policy/step/firing compatibility and nine refusal controls')
+    print('PASS proposal 80 byte pin, namespace separation, valid data, legacy Policy/step/firing compatibility and nine refusal controls')
 
 
 if __name__ == '__main__':

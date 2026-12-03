@@ -10,6 +10,13 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.18.0](https://github.com/intigraph/quechua/compare/v0.17.1...v0.18.0) (2026-12-03)
+
+
+### Features
+
+* **shapes:** admit published workflow definitions and runs ([#68](https://github.com/intigraph/quechua/issues/68)) ([9e142c0](https://github.com/intigraph/quechua/commit/9e142c06ea464e9fd145e6d77951915e890f94f2))
+
 ## [0.17.1](https://github.com/intigraph/quechua/compare/v0.17.0...v0.17.1) (2026-12-03)
 
 

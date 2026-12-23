@@ -605,6 +605,7 @@
 <https://w3id.org/intigraph/quechua/ns#DatabaseService> <http://www.w3.org/2000/01/rdf-schema#label> "DatabaseService" .
 <https://w3id.org/intigraph/quechua/ns#DatabaseService> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#Decision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#Decision> <http://www.w3.org/2000/01/rdf-schema#comment> "An attributed recorded decision; recording alone grants no execution authority." .
 <https://w3id.org/intigraph/quechua/ns#Decision> <http://www.w3.org/2000/01/rdf-schema#label> "Decision" .
 <https://w3id.org/intigraph/quechua/ns#DecisionRecord> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/DigitalDocument> .
 <https://w3id.org/intigraph/quechua/ns#DecisionRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
@@ -621,6 +622,7 @@
 <https://w3id.org/intigraph/quechua/ns#DesignPrinciple> <http://www.w3.org/2000/01/rdf-schema#label> "DesignPrinciple" .
 <https://w3id.org/intigraph/quechua/ns#DesignPrinciple> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#Directive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#Directive> <http://www.w3.org/2000/01/rdf-schema#comment> "A verbatim operator instruction or attributed administrator ruling; declared provenance does not authenticate its author." .
 <https://w3id.org/intigraph/quechua/ns#Directive> <http://www.w3.org/2000/01/rdf-schema#label> "Directive" .
 <https://w3id.org/intigraph/quechua/ns#DockerContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#DockerContainer> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
@@ -750,11 +752,13 @@
 <https://w3id.org/intigraph/quechua/ns#NonFunctionalRequirement> <http://www.w3.org/2000/01/rdf-schema#label> "NonFunctionalRequirement" .
 <https://w3id.org/intigraph/quechua/ns#Observation> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/sosa/Observation> .
 <https://w3id.org/intigraph/quechua/ns#Observation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "A source-attributed observation, distinct from a sensor measurement or fluent value." .
 <https://w3id.org/intigraph/quechua/ns#Observation> <http://www.w3.org/2000/01/rdf-schema#label> "Observation" .
 <https://w3id.org/intigraph/quechua/ns#Observation> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#OperatingPoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#OperatingPoint> <http://www.w3.org/2000/01/rdf-schema#label> "OperatingPoint" .
 <https://w3id.org/intigraph/quechua/ns#OperationalFact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#OperationalFact> <http://www.w3.org/2000/01/rdf-schema#comment> "An evidence-backed operational fact captured by a crew session; not an authorization." .
 <https://w3id.org/intigraph/quechua/ns#OperationalFact> <http://www.w3.org/2000/01/rdf-schema#label> "OperationalFact" .
 <https://w3id.org/intigraph/quechua/ns#OperationalKnowledge> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#OperationalKnowledge> <http://www.w3.org/2000/01/rdf-schema#label> "OperationalKnowledge" .
@@ -946,6 +950,7 @@
 <https://w3id.org/intigraph/quechua/ns#WebApplication> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#WorkItem> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/Action> .
 <https://w3id.org/intigraph/quechua/ns#WorkItem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#WorkItem> <http://www.w3.org/2000/01/rdf-schema#comment> "A reference to tracked work; identity and authoritative record existence are verified by the writer, never inferred from a label." .
 <https://w3id.org/intigraph/quechua/ns#WorkItem> <http://www.w3.org/2000/01/rdf-schema#label> "WorkItem" .
 <https://w3id.org/intigraph/quechua/ns#WorkItem> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#Workflow> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/prov#Plan> .
@@ -972,6 +977,9 @@
 <https://w3id.org/intigraph/quechua/ns#about> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#about> <http://www.w3.org/2000/01/rdf-schema#label> "about" .
 <https://w3id.org/intigraph/quechua/ns#about> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#aboutWorkItem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#aboutWorkItem> <http://www.w3.org/2000/01/rdf-schema#comment> "Explicit episode context reference. Writer verifies the target in the authoritative records graph; never copy its type into the episode graph." .
+<https://w3id.org/intigraph/quechua/ns#aboutWorkItem> <http://www.w3.org/2000/01/rdf-schema#label> "aboutWorkItem" .
 <https://w3id.org/intigraph/quechua/ns#access_via> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#access_via> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#access_via> <http://www.w3.org/2000/01/rdf-schema#label> "access_via" .
@@ -1942,6 +1950,9 @@
 <https://w3id.org/intigraph/quechua/ns#url> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#url> <http://www.w3.org/2000/01/rdf-schema#label> "url" .
 <https://w3id.org/intigraph/quechua/ns#url> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#verbatimText> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#verbatimText> <http://www.w3.org/2000/01/rdf-schema#comment> "Exact unabridged text of the attributed instruction, without paraphrase; author authenticity remains a writer obligation." .
+<https://w3id.org/intigraph/quechua/ns#verbatimText> <http://www.w3.org/2000/01/rdf-schema#label> "verbatimText" .
 <https://w3id.org/intigraph/quechua/ns#verificationPoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#verificationPoint> <http://www.w3.org/2000/01/rdf-schema#label> "verificationPoint" .
 <https://w3id.org/intigraph/quechua/ns#verifiedAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .

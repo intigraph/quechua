@@ -1,0 +1,22 @@
+# Capture vocabulary declarations; reviewed independently from live shape admission.
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Proposal 69
+q:OperationalFact a rdfs:Class ; rdfs:label "OperationalFact" ; rdfs:comment "An evidence-backed operational fact captured by a crew session; not an authorization." .
+
+# Proposal 74
+q:Directive a rdfs:Class ; rdfs:label "Directive" ; rdfs:comment "A verbatim operator instruction or attributed administrator ruling; declared provenance does not authenticate its author." .
+q:verbatimText a rdf:Property ; rdfs:label "verbatimText" ; rdfs:comment "Exact unabridged text of the attributed instruction, without paraphrase; author authenticity remains a writer obligation." .
+
+# Proposal 71
+q:Decision a rdfs:Class ; rdfs:label "Decision" ; rdfs:comment "An attributed recorded decision; recording alone grants no execution authority." .
+
+# Proposal 72
+q:Observation a rdfs:Class ; rdfs:label "Observation" ; rdfs:comment "A source-attributed observation, distinct from a sensor measurement or fluent value." .
+
+# Proposal 75
+q:WorkItem a rdfs:Class ; rdfs:label "WorkItem" ; rdfs:comment "A reference to tracked work; identity and authoritative record existence are verified by the writer, never inferred from a label." .
+q:aboutWorkItem a rdf:Property ; rdfs:label "aboutWorkItem" ; rdfs:comment "Explicit episode context reference. Writer verifies the target in the authoritative records graph; never copy its type into the episode graph." .
+

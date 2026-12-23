@@ -77,7 +77,8 @@ def publisher_admitted(value):
     raise ValueError("publisher admission must be true, false or unset")
 
 
-def wait(tag, revision, attempts=80, pause=time.sleep, run=subprocess.run, *, admitted=False):
+def wait(tag, revision, attempts=80, pause=time.sleep, run=subprocess.run, *, admitted=False,
+         forge=publisher.FORGE):
     if not re.fullmatch(
         r"v\d+\.\d+\.\d+(?:[.-][A-Za-z0-9.-]+)?", tag
     ) or not re.fullmatch("[0-9a-f]{40}", revision):
@@ -91,6 +92,7 @@ def wait(tag, revision, attempts=80, pause=time.sleep, run=subprocess.run, *, ad
             "release_tag": tag,
             "source_revision": revision,
         }
+    provider = publisher.forge_releases.releases(forge)
     stem = "quechua-" + tag + "-repository.pendant.tar.gz"
     last_read = "not attempted"
     for number in range(attempts):
@@ -98,22 +100,12 @@ def wait(tag, revision, attempts=80, pause=time.sleep, run=subprocess.run, *, ad
             folder = Path(temp)
             try:
                 result = run(
-                    [
-                        "gh",
-                        "release",
-                        "download",
+                    provider.download_command(
+                        publisher.REPOSITORY,
                         tag,
-                        "--repo",
-                        "scbrown/quechua",
-                        "--dir",
                         temp,
-                        "--pattern",
-                        stem,
-                        "--pattern",
-                        stem + ".sha256",
-                        "--pattern",
-                        stem + ".provenance.json",
-                    ],
+                        [stem, stem + ".sha256", stem + ".provenance.json"],
+                    ),
                     capture_output=True,
                     text=True,
                     timeout=45,

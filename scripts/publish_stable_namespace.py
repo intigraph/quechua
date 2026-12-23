@@ -189,6 +189,9 @@ def main():
     if args.write:
         write(root, source)
     terms, triples = validate(root, source)
+    from check_lemma_terms import verify as verify_lemma_terms
+
+    verify_lemma_terms(root)
     if args.selftest:
         selftest(source)
     if any((root / name).read_bytes() != data for name, data in before.items()):

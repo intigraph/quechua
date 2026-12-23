@@ -25,7 +25,7 @@ SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 FILES = ("ns.ttl", "ns.html", "index.html", ".nojekyll", "CHANGELOG.md")
 # The only annotations a declaration may carry beyond its type and label.
 DEPRECATION = {OWL.deprecated, DCTERMS.isReplacedBy}
-METADATA = {RDFS.comment, RDFS.domain, RDFS.range}
+METADATA = {RDFS.comment, RDFS.domain, RDFS.range, RDFS.seeAlso}
 
 
 def catalog_version(graph: Graph) -> str:
@@ -104,6 +104,8 @@ def validate_catalog(root: Path) -> tuple[int, int, str]:
                 raise ValueError(f"domain/range requires a property: {subject}")
         if any(not isinstance(v, Literal) for v in graph.objects(subject, RDFS.comment)):
             raise ValueError(f"comment must be a literal: {subject}")
+        if any(not isinstance(v, URIRef) for v in graph.objects(subject, RDFS.seeAlso)):
+            raise ValueError(f"seeAlso must be an IRI: {subject}")
         # A deprecated term keeps its declaration and says so exactly once; a
         # replacement or note appears only on a deprecated term (scripts/trim.py).
         if predicates & DEPRECATION:
@@ -138,6 +140,7 @@ def selftest(root: Path) -> None:
         ("literal-domain", "ns.ttl", lambda text: text + '\nquechua:turnBudget rdfs:domain "Plan" .'),
         ("class-domain", "ns.ttl", lambda text: text + '\nquechua:AgentType rdfs:domain quechua:Step .'),
         ("iri-comment", "ns.ttl", lambda text: text + '\nquechua:AgentType rdfs:comment quechua:Step .'),
+        ("literal-see-also", "ns.ttl", lambda text: text + '\nquechua:AgentType rdfs:seeAlso "source" .'),
         ("empty", "ns.ttl", lambda _: ""),
         (
             "no-version",

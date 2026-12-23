@@ -323,7 +323,12 @@ callRejectionReason	KEEP	none		why a Receipt rejected its call: validation, auth
 callsCommand	KEEP	none		the Command a CommandCall invokes
 commandName	KEEP	none		dotted interface.verb name of a Command
 competencyQuestion	KEEP	none		the question a Command must answer to load
+enforcedBy	KEEP	none		no public parent
+fromQuestion	KEEP	none		no public parent
 irreversible	KEEP	none		a Command declares it has no undo
+level	KEEP	none		no public parent
+onPath	KEEP	none		no public parent
+origin	KEEP	none		no public parent
 parameterShape	KEEP	none		the SHACL node shape of a Command's open payload
 reach	KEEP	none		how far a Command reaches: read, write, act, outward, spend; not policy effect
 receiptFor	KEEP	none		the CommandCall a Receipt records

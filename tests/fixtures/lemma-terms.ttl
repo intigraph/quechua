@@ -1,0 +1,40 @@
+# Contract for the shared lemma terms: the declarations their first consumer was
+# reviewed against, copied unchanged from the declaration section of
+# intigraph/camayoc shapes/lemma.shapes.ttl. The admission shape stays with that
+# consumer. Checked by scripts/check_lemma_terms.py.
+@prefix iq:     <https://w3id.org/intigraph/quechua/ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+iq:Lemma a rdfs:Class ;
+    rdfs:label "Lemma" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "One atomic condition that must, should or may hold for a competency question to be answerable. It states an obligation; whether data meets it is computed at read time and never stored." ;
+    rdfs:seeAlso <https://ontologist.substack.com/p/competency-questions-lemmas-and-shapes> ,
+        <https://theholonicweb.substack.com/p/lemmas-lambdas-and-lattices-for-executable> .
+
+iq:level a rdf:Property ;
+    rdfs:label "level" ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The lemma's obligation: MUST, SHOULD or MAY. It fixes the severity of an enforcing shape: sh:Violation, sh:Warning or sh:Info." .
+
+iq:fromQuestion a rdf:Property ;
+    rdfs:label "fromQuestion" ;
+    rdfs:range schema:Question ;
+    rdfs:comment "A competency question whose answer depends on this lemma." .
+
+iq:enforcedBy a rdf:Property ;
+    rdfs:label "enforcedBy" ;
+    rdfs:comment "The shape, policy or stored query that checks this lemma. Absent when nothing does, which is a gap to report." .
+
+iq:onPath a rdf:Property ;
+    rdfs:label "onPath" ;
+    rdfs:comment "The property whose constraints, within the enforcing node shape, check this lemma. Needed because one node shape usually enforces several lemmas." .
+
+iq:origin a rdf:Property ;
+    rdfs:label "origin" ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Who drafted the lemma: person or model. It never changes, including after a person accepts a model's draft." .

@@ -218,10 +218,11 @@ class Publication(unittest.TestCase):
 
     def test_readonly_verifier_keeps_nonpython_checkout_clean(self):
         source = self.root / "clean-source"
-        (source / "scripts").mkdir(parents=True)
+        (source / "scripts/forge").mkdir(parents=True)
         for name in (
             "verify-repository-share.py",
             "publish_repository_share.py",
+            "forge/releases.py",
             "build-repository-share.py",
             "build-repository-knowledge.py",
         ):
@@ -282,6 +283,49 @@ class Publication(unittest.TestCase):
             )
         self.assertEqual(len(calls), 2)
         self.assertEqual(pauses, [30])
+        stem = "quechua-v1.2.3-repository.pendant.tar.gz"
+        folder = calls[0][calls[0].index("--dir") + 1]
+        self.assertEqual(
+            calls[0],
+            ["gh", "release", "download", "v1.2.3", "--repo", "scbrown/quechua",
+             "--dir", folder, "--pattern", stem, "--pattern", stem + ".sha256",
+             "--pattern", stem + ".provenance.json"],
+        )
+
+    def test_unsupported_forge_refuses_before_lookup_or_build(self):
+        for forge in ("forgejo", "gitlab", "GitHub", "", None):
+            with self.subTest(forge=forge), patch.object(
+                publisher, "held", return_value=False
+            ), patch.object(publisher, "command") as command, patch.object(
+                verifier.subprocess, "run"
+            ) as run:
+                with self.assertRaisesRegex(ValueError, "unsupported release forge"):
+                    publisher.publish(
+                        "v1.2.3", self.revision, self.root / "output", forge=forge
+                    )
+                with self.assertRaisesRegex(ValueError, "unsupported release forge"):
+                    verifier.wait(
+                        "v1.2.3", self.revision, run=run, admitted=True, forge=forge
+                    )
+                command.assert_not_called()
+                run.assert_not_called()
+        self.assertFalse((self.root / "output").exists())
+
+    def test_github_release_commands_are_exact(self):
+        provider = publisher.forge_releases.releases("github")
+        self.assertEqual(
+            provider.assets_command("o/r", "v1"),
+            ["gh", "release", "view", "v1", "--repo", "o/r", "--json", "assets"],
+        )
+        self.assertEqual(
+            provider.upload_command("o/r", "v1", ["a", "b"]),
+            ["gh", "release", "upload", "v1", "--repo", "o/r", "a", "b"],
+        )
+        self.assertEqual(
+            provider.download_command("o/r", "v1", "d", ["a", "b"]),
+            ["gh", "release", "download", "v1", "--repo", "o/r", "--dir", "d",
+             "--pattern", "a", "--pattern", "b"],
+        )
 
     def test_publisher_admission_gates_reads_without_masking_admitted_failures(self):
         calls = []

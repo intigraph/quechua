@@ -13,7 +13,6 @@
 
 quechua:AdmissionPolicy rdfs:subClassOf odrl:Policy .
 
-
 quechua:Bind rdfs:subClassOf prov:Entity .
 
 quechua:Blocker rdfs:subClassOf prov:Entity .
@@ -61,6 +60,8 @@ quechua:IncidentClass rdfs:subClassOf quechua:FailureKnowledge .
 quechua:InternalIdentifierPattern rdfs:subClassOf quechua:TextRule .
 
 quechua:KnowledgeCertificationSeal skos:closeMatch cred:VerifiableCredential .
+
+quechua:Lemma rdfs:subClassOf prov:Entity .
 
 quechua:Metric skos:closeMatch sosa:ObservableProperty .
 
@@ -115,7 +116,6 @@ quechua:issuedBy skos:closeMatch cred:issuer .
 quechua:refines rdfs:subPropertyOf prov:wasRevisionOf .
 
 quechua:result skos:closeMatch sosa:hasResult .
-
 
 quechua:triggered_by rdfs:subPropertyOf prov:wasInformedBy .
 

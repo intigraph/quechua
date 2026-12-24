@@ -38,7 +38,7 @@
       "source": "scripts/build-repository-share.py",
       "subject": "http://aegis.gastown.local/ontology/code/quechua/scripts%2Fbuild-repository-share.py",
       "summary": "The repository-owned pendant builder uses the Bobbin indexer and Quipu share/import engine; publication policy stays on the trusted host.",
-      "source_sha256": "c7bc441f4626cc5ba869296d538b9d7130c8319f4e642d6a5fb54681c50530df",
+      "source_sha256": "4ecb1fecbc7a85523f99009b59641b5d3b22732a7bacd4fbda5f5327f30f50e7",
       "properties": {
         "interfaceKind": "file-format",
         "publicName": "Repository pendant asset triplet"

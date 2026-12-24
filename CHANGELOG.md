@@ -10,6 +10,13 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.19.0](https://github.com/intigraph/quechua/compare/v0.18.1...v0.19.0) (2026-12-24)
+
+
+### Features
+
+* **vocabulary:** add shared lemma terms ([#73](https://github.com/intigraph/quechua/issues/73)) ([e5ac6c6](https://github.com/intigraph/quechua/commit/e5ac6c6c36f472fd196fa0ebb0684a2322aad6c0))
+
 ## [0.18.1](https://github.com/intigraph/quechua/compare/v0.18.0...v0.18.1) (2026-12-03)
 
 

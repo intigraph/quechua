@@ -10,6 +10,13 @@ documentation fix is PATCH.
 `<https://scbrown.github.io/quechua/ns>`). CI refuses a version with no section
 here, and each release publishes that section as its notes.
 
+## [0.19.1](https://github.com/intigraph/quechua/compare/v0.19.0...v0.19.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **pendant:** publish no aliases and no operational directive ([#75](https://github.com/intigraph/quechua/issues/75)) ([66b25d1](https://github.com/intigraph/quechua/commit/66b25d10365b415a8c07e472d36de04f3553ca26))
+
 ## [0.19.0](https://github.com/intigraph/quechua/compare/v0.18.1...v0.19.0) (2026-12-24)
 
 

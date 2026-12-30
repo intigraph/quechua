@@ -1,10 +1,16 @@
-# Contract for the shared lemma terms: the declarations their first consumer was
-# reviewed against, copied unchanged from the declaration section of
-# intigraph/camayoc shapes/lemma.shapes.ttl. The admission shape stays with that
-# consumer. Checked by scripts/check_lemma_terms.py.
+# Reviewed contract for the shared lemma terms and iq:LemmaShape. Quechua owns
+# both and publishes them; consumers reference them and keep no copy.
+#
+# The content was first reviewed in intigraph/camayoc shapes/lemma.shapes.ttl. It
+# differs from that text in two ways, so that no private namespace is published:
+# the decider property is iq:decidedBy, and a decider must be a schema:Person.
+#
+# Change this file only together with a reviewed change of the contract. Checked by
+# scripts/check_lemma_terms.py and scripts/check_lemma_profile.py.
 @prefix iq:     <https://w3id.org/intigraph/quechua/ns#> .
 @prefix schema: <https://schema.org/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
@@ -38,3 +44,45 @@ iq:origin a rdf:Property ;
     rdfs:label "origin" ;
     rdfs:range xsd:string ;
     rdfs:comment "Who drafted the lemma: person or model. It never changes, including after a person accepts a model's draft." .
+
+iq:decidedBy a rdf:Property ;
+    rdfs:label "decidedBy" ;
+    rdfs:comment "Who decided the status of this record, for example by accepting or rejecting it. It does not say who drafted or produced the record. A shape may require the decider to be a person." .
+
+iq:LemmaShape a sh:NodeShape ;
+    sh:targetClass iq:Lemma ;
+    sh:property [
+        sh:path schema:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ;
+        sh:message "A lemma needs exactly one sentence of text." ] ;
+    sh:property [
+        sh:path iq:level ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "MUST" "SHOULD" "MAY" ) ;
+        sh:message "A lemma needs exactly one level: MUST, SHOULD or MAY." ] ;
+    sh:property [
+        sh:path iq:fromQuestion ; sh:minCount 1 ; sh:class schema:Question ;
+        sh:message "A lemma needs at least one competency question that depends on it." ] ;
+    sh:property [
+        sh:path iq:enforcedBy ; sh:nodeKind sh:IRI ;
+        sh:message "enforcedBy names a shape, policy or stored query by IRI." ] ;
+    sh:property [
+        sh:path iq:onPath ; sh:nodeKind sh:IRI ;
+        sh:message "onPath names a property by IRI." ] ;
+    sh:property [
+        sh:path iq:origin ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "person" "model" ) ;
+        sh:message "A lemma needs exactly one origin: person or model." ] ;
+    sh:property [
+        sh:path schema:creativeWorkStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "proposed" "accepted" "rejected" ) ;
+        sh:message "A lemma needs exactly one status: proposed, accepted or rejected." ] ;
+    sh:property [
+        sh:path iq:decidedBy ; sh:maxCount 1 ;
+        sh:class schema:Person ;
+        sh:message "Only a person accepts or rejects a lemma." ] ;
+    sh:or (
+        [ sh:and (
+            [ sh:property [ sh:path schema:creativeWorkStatus ; sh:in ( "proposed" ) ] ]
+            [ sh:property [ sh:path iq:decidedBy ; sh:maxCount 0 ] ] ) ]
+        [ sh:and (
+            [ sh:property [ sh:path schema:creativeWorkStatus ; sh:in ( "accepted" "rejected" ) ] ]
+            [ sh:property [ sh:path iq:decidedBy ; sh:minCount 1 ] ] ) ]
+    ) ;
+    sh:message "An accepted or rejected lemma names the person who decided; a proposed one names nobody." .

@@ -223,6 +223,7 @@
 <https://scbrown.github.io/quechua/ns#currentState> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#currentState> .
 <https://scbrown.github.io/quechua/ns#dataPath> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#dataPath> .
 <https://scbrown.github.io/quechua/ns#date> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#date> .
+<https://scbrown.github.io/quechua/ns#decidedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#decidedBy> .
 <https://scbrown.github.io/quechua/ns#definedIn> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#definedIn> .
 <https://scbrown.github.io/quechua/ns#demonstratedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#demonstratedBy> .
 <https://scbrown.github.io/quechua/ns#depends_on> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#depends_on> .
@@ -1187,6 +1188,9 @@
 <https://w3id.org/intigraph/quechua/ns#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#date> <http://www.w3.org/2000/01/rdf-schema#label> "date" .
 <https://w3id.org/intigraph/quechua/ns#date> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#decidedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#decidedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Who decided the status of this record, for example by accepting or rejecting it. It does not say who drafted or produced the record. A shape may require the decider to be a person." .
+<https://w3id.org/intigraph/quechua/ns#decidedBy> <http://www.w3.org/2000/01/rdf-schema#label> "decidedBy" .
 <https://w3id.org/intigraph/quechua/ns#definedIn> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> .
 <https://w3id.org/intigraph/quechua/ns#definedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#definedIn> <http://www.w3.org/2000/01/rdf-schema#label> "definedIn" .

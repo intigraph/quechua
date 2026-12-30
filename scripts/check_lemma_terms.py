@@ -1,4 +1,4 @@
-"""Published lemma terms equal the declarations their consumer was reviewed against.
+"""Published lemma terms equal the declarations in the reviewed contract.
 
 Run by publish_stable_namespace.py in CI, which owns the locked dependencies.
 """
@@ -10,7 +10,7 @@ from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 from publish_stable_namespace import mapped
 
 IQ = Namespace("https://w3id.org/intigraph/quechua/ns#")
-NAMES = {"Lemma", "level", "fromQuestion", "enforcedBy", "onPath", "origin"}
+NAMES = {"Lemma", "level", "fromQuestion", "enforcedBy", "onPath", "origin", "decidedBy"}
 
 
 def about(graph: Graph) -> set:
@@ -18,17 +18,22 @@ def about(graph: Graph) -> set:
 
 
 def check(contract: Graph, stable: Graph, alignments: Graph) -> None:
-    """The stable catalog plus the opt-in alignments carry the contract, no more or less."""
-    if {str(s)[len(IQ):] for s in contract.subjects(RDF.type, None)} != NAMES:
-        raise ValueError("the contract does not declare exactly the six lemma terms")
+    """The stable catalog plus the opt-in alignments carry the contract's terms, no more or less.
+
+    The contract also holds LemmaShape, which check_lemma_profile.py checks.
+    """
+    declared = {s for kind in (RDFS.Class, RDF.Property) for s in contract.subjects(RDF.type, kind)}
+    if declared != {IQ[name] for name in NAMES}:
+        raise ValueError("the contract does not declare exactly the lemma terms")
+    wanted = about(contract)
     aligned = Graph()
     for triple in alignments:
         aligned.add(tuple(mapped(node) for node in triple))
     published = about(stable) | about(aligned)
-    if published != set(contract):
+    if published != wanted:
         raise ValueError(
-            f"lemma terms differ from the contract: {sorted(set(contract) - published)} missing, "
-            f"{sorted(published - set(contract))} unexpected"
+            f"lemma terms differ from the contract: {sorted(wanted - published)} missing, "
+            f"{sorted(published - wanted)} unexpected"
         )
     if (IQ.Lemma, RDFS.subClassOf, None) in stable:
         raise ValueError("subClassOf is inferential and belongs in alignments.ttl only")

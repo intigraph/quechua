@@ -152,3 +152,4 @@ GovernedOutsideParty	KEEP	subClassOf	prov:Agent	governed parent class: a policy 
 GovernedPerson	KEEP	subClassOf	schema:Person	governed parent class: a policy targets it and a new kind subclasses it
 GovernedSchedule	KEEP	subClassOf	schema:Schedule	governed parent class: a policy targets it and a new kind subclasses it
 Lemma	KEEP	subClassOf	prov:Entity	one condition a competency question depends on
+JobOrder	KEEP	subClassOf	prov:Plan	Instructions for a single job on a work item.

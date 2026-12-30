@@ -1,0 +1,116 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+q:WorkLevelShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:property [
+        sh:path q:workLevel ; sh:maxCount 1 ;
+        sh:in ( "epic" "design" "specification" "task" ) ;
+        sh:message "Choose one work level (epic, design, specification or task)." ] ;
+    sh:property [
+        sh:path q:jobOrder ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node q:JobOrderShape ;
+        sh:message "Link a job order with a valid ends-with deliverable and valid order fields." ] .
+
+# In SHACL Core, (not this level) OR (required field) expresses implication.
+# Keep each condition separate so the top-level result names the missing field.
+q:OtherThanEpic sh:not [ sh:property [ sh:path q:workLevel ; sh:hasValue "epic" ] ] .
+q:OtherThanSpecification sh:not [ sh:property [ sh:path q:workLevel ; sh:hasValue "specification" ] ] .
+q:OtherThanTask sh:not [ sh:property [ sh:path q:workLevel ; sh:hasValue "task" ] ] .
+
+q:EpicOutcomeShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanEpic [ sh:property [
+        sh:path q:outcome ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ) ;
+    sh:message "State the epic outcome in text." .
+
+q:EpicDoneWhenShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanEpic [ sh:property [
+        sh:path q:doneWhen ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ) ;
+    sh:message "State when the epic is done (done-when)." .
+
+q:DesignDecisionShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path q:workLevel ; sh:hasValue "design" ] ] ]
+        [ sh:property [ sh:path dcterms:references ; sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:nodeKind sh:IRI ; sh:class q:Decision ] ] ]
+    ) ;
+    sh:message "Link the design to at least one decision." .
+
+q:SpecificationRequirementShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanSpecification [ sh:property [
+        sh:path q:hasRequirement ; sh:minCount 1 ; sh:class q:Requirement ] ] ) ;
+    sh:message "Link the specification to at least one requirement and type each as a Requirement." .
+
+q:SpecificationTextShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanSpecification [ sh:property [
+        sh:path q:hasRequirement ; sh:node [ sh:property [
+            sh:path schema:text ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ] ] ) ;
+    sh:message "Give every specification requirement its own text." .
+
+q:SpecificationCheckShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanSpecification [ sh:property [
+        sh:path q:hasRequirement ; sh:node [ sh:property [
+            sh:path q:check ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ] ] ) ;
+    sh:message "Give every specification requirement its own check." .
+
+q:TaskGoalShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanTask [ sh:property [
+        sh:path q:goal ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ) ;
+    sh:message "State the task goal in text." .
+
+q:TaskBeforeShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanTask [ sh:property [
+        sh:path q:before ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ) ;
+    sh:message "Describe the measured state before the task." .
+
+q:TaskCheckShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanTask [ sh:property [
+        sh:path q:check ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ] ) ;
+    sh:message "Provide a check for the task." .
+
+q:TaskDoneAtShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanTask [ sh:property [
+        sh:path q:doneAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "merge" "install" ) ] ] ) ;
+    sh:message "Choose the task done-at milestone (merge or install)." .
+
+q:TaskRequirementShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:workLevel ;
+    sh:or ( q:OtherThanTask
+        [ sh:property [ sh:path q:satisfies ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class q:Requirement ] ]
+        [ sh:property [ sh:path q:requirementText ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] ]
+    ) ;
+    sh:message "Link the task to a requirement it satisfies or write its requirement text." .
+
+# Validate orders only through participating items. A review needs no paths.
+q:JobOrderShape a sh:NodeShape ;
+    sh:property [
+        sh:path q:endsWith ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "branch" "draft pull request" "pull request" "report" ) ;
+        sh:message "Choose one ends-with deliverable (branch, draft pull request, pull request or report)." ] ;
+    sh:property [
+        sh:path q:expectedPath ; sh:datatype xsd:string ; sh:pattern "\\S" ;
+        sh:message "Write each expected path as nonempty text." ] ;
+    sh:property [
+        sh:path q:mustNot ; sh:datatype xsd:string ; sh:pattern "\\S" ;
+        sh:message "Write each must-not restriction as nonempty text." ] ;
+    sh:property [
+        sh:path q:givenFact ; sh:datatype xsd:string ; sh:pattern "\\S" ;
+        sh:message "Write each given fact as nonempty text." ] ;
+    sh:property [
+        sh:path dcterms:requires ; sh:nodeKind sh:IRI ;
+        sh:message "Link each must-read resource by IRI." ] ;
+    sh:property [
+        sh:path dcterms:references ; sh:nodeKind sh:IRI ; sh:class q:Decision ;
+        sh:message "Link each decided point to a decision by IRI." ] .

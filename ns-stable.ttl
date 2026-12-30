@@ -68,6 +68,7 @@
 <https://scbrown.github.io/quechua/ns#Incident> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#Incident> .
 <https://scbrown.github.io/quechua/ns#IncidentClass> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#IncidentClass> .
 <https://scbrown.github.io/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> .
+<https://scbrown.github.io/quechua/ns#JobOrder> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#JobOrder> .
 <https://scbrown.github.io/quechua/ns#KnowledgeCertificationSeal> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#KnowledgeCertificationSeal> .
 <https://scbrown.github.io/quechua/ns#LXCContainer> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#LXCContainer> .
 <https://scbrown.github.io/quechua/ns#Lemma> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#Lemma> .
@@ -175,6 +176,7 @@
 <https://scbrown.github.io/quechua/ns#backend> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#backend> .
 <https://scbrown.github.io/quechua/ns#backoffFormula> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#backoffFormula> .
 <https://scbrown.github.io/quechua/ns#backs_up> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#backs_up> .
+<https://scbrown.github.io/quechua/ns#before> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#before> .
 <https://scbrown.github.io/quechua/ns#binary> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#binary> .
 <https://scbrown.github.io/quechua/ns#bindFrom> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#bindFrom> .
 <https://scbrown.github.io/quechua/ns#bindsCommand> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#bindsCommand> .
@@ -195,6 +197,7 @@
 <https://scbrown.github.io/quechua/ns#canonicalGraphHash> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#canonicalGraphHash> .
 <https://scbrown.github.io/quechua/ns#certificationSeal> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#certificationSeal> .
 <https://scbrown.github.io/quechua/ns#certifiesBundle> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#certifiesBundle> .
+<https://scbrown.github.io/quechua/ns#check> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#check> .
 <https://scbrown.github.io/quechua/ns#chose> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#chose> .
 <https://scbrown.github.io/quechua/ns#chunkOrder> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#chunkOrder> .
 <https://scbrown.github.io/quechua/ns#claim> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#claim> .
@@ -233,11 +236,14 @@
 <https://scbrown.github.io/quechua/ns#diskDeltaBytes> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#diskDeltaBytes> .
 <https://scbrown.github.io/quechua/ns#dispatchedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#dispatchedBy> .
 <https://scbrown.github.io/quechua/ns#domain> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#domain> .
+<https://scbrown.github.io/quechua/ns#doneAt> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#doneAt> .
+<https://scbrown.github.io/quechua/ns#doneWhen> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#doneWhen> .
 <https://scbrown.github.io/quechua/ns#effect> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#effect> .
 <https://scbrown.github.io/quechua/ns#elastic> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#elastic> .
 <https://scbrown.github.io/quechua/ns#email> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#email> .
 <https://scbrown.github.io/quechua/ns#embeddingModel> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#embeddingModel> .
 <https://scbrown.github.io/quechua/ns#enabled> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#enabled> .
+<https://scbrown.github.io/quechua/ns#endsWith> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#endsWith> .
 <https://scbrown.github.io/quechua/ns#enforcedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#enforcedBy> .
 <https://scbrown.github.io/quechua/ns#enforcedInsteadAt> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#enforcedInsteadAt> .
 <https://scbrown.github.io/quechua/ns#enforcementTier> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#enforcementTier> .
@@ -249,6 +255,7 @@
 <https://scbrown.github.io/quechua/ns#executable> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#executable> .
 <https://scbrown.github.io/quechua/ns#executesArtifact> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#executesArtifact> .
 <https://scbrown.github.io/quechua/ns#exemplar> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#exemplar> .
+<https://scbrown.github.io/quechua/ns#expectedPath> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#expectedPath> .
 <https://scbrown.github.io/quechua/ns#expiresAt> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#expiresAt> .
 <https://scbrown.github.io/quechua/ns#extensionCounts> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#extensionCounts> .
 <https://scbrown.github.io/quechua/ns#externalUrl> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#externalUrl> .
@@ -271,6 +278,8 @@
 <https://scbrown.github.io/quechua/ns#gatedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#gatedBy> .
 <https://scbrown.github.io/quechua/ns#gatesPath> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#gatesPath> .
 <https://scbrown.github.io/quechua/ns#gateway> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#gateway> .
+<https://scbrown.github.io/quechua/ns#givenFact> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#givenFact> .
+<https://scbrown.github.io/quechua/ns#goal> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#goal> .
 <https://scbrown.github.io/quechua/ns#governedAt> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#governedAt> .
 <https://scbrown.github.io/quechua/ns#governedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#governedBy> .
 <https://scbrown.github.io/quechua/ns#grantsAction> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#grantsAction> .
@@ -279,6 +288,7 @@
 <https://scbrown.github.io/quechua/ns#guardsProducer> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#guardsProducer> .
 <https://scbrown.github.io/quechua/ns#hasCrewSlot> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hasCrewSlot> .
 <https://scbrown.github.io/quechua/ns#hasExtension> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hasExtension> .
+<https://scbrown.github.io/quechua/ns#hasRequirement> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hasRequirement> .
 <https://scbrown.github.io/quechua/ns#hasRole> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hasRole> .
 <https://scbrown.github.io/quechua/ns#hasStep> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hasStep> .
 <https://scbrown.github.io/quechua/ns#hash> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#hash> .
@@ -304,6 +314,7 @@
 <https://scbrown.github.io/quechua/ns#ipAddress> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#ipAddress> .
 <https://scbrown.github.io/quechua/ns#irreversible> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#irreversible> .
 <https://scbrown.github.io/quechua/ns#issuedBy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#issuedBy> .
+<https://scbrown.github.io/quechua/ns#jobOrder> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#jobOrder> .
 <https://scbrown.github.io/quechua/ns#keeper> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#keeper> .
 <https://scbrown.github.io/quechua/ns#kind> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#kind> .
 <https://scbrown.github.io/quechua/ns#language> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#language> .
@@ -326,6 +337,7 @@
 <https://scbrown.github.io/quechua/ns#monitors> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#monitors> .
 <https://scbrown.github.io/quechua/ns#mountpoint> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#mountpoint> .
 <https://scbrown.github.io/quechua/ns#mustMatch> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#mustMatch> .
+<https://scbrown.github.io/quechua/ns#mustNot> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#mustNot> .
 <https://scbrown.github.io/quechua/ns#mustNotMatch> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#mustNotMatch> .
 <https://scbrown.github.io/quechua/ns#name> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#name> .
 <https://scbrown.github.io/quechua/ns#newestMtime> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#newestMtime> .
@@ -396,6 +408,7 @@
 <https://scbrown.github.io/quechua/ns#reportsToSlot> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#reportsToSlot> .
 <https://scbrown.github.io/quechua/ns#reports_to> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#reports_to> .
 <https://scbrown.github.io/quechua/ns#repositorySource> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#repositorySource> .
+<https://scbrown.github.io/quechua/ns#requirementText> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#requirementText> .
 <https://scbrown.github.io/quechua/ns#requires> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#requires> .
 <https://scbrown.github.io/quechua/ns#requiresRole> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#requiresRole> .
 <https://scbrown.github.io/quechua/ns#resolutionQuery> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#resolutionQuery> .
@@ -414,6 +427,7 @@
 <https://scbrown.github.io/quechua/ns#runOf> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#runOf> .
 <https://scbrown.github.io/quechua/ns#runsVia> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#runsVia> .
 <https://scbrown.github.io/quechua/ns#runs_on> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#runs_on> .
+<https://scbrown.github.io/quechua/ns#satisfies> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#satisfies> .
 <https://scbrown.github.io/quechua/ns#schedule> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#schedule> .
 <https://scbrown.github.io/quechua/ns#scopeEntity> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#scopeEntity> .
 <https://scbrown.github.io/quechua/ns#scopeKind> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#scopeKind> .
@@ -486,6 +500,7 @@
 <https://scbrown.github.io/quechua/ns#verifier> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#verifier> .
 <https://scbrown.github.io/quechua/ns#version> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#version> .
 <https://scbrown.github.io/quechua/ns#visitDate> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#visitDate> .
+<https://scbrown.github.io/quechua/ns#workLevel> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#workLevel> .
 <https://scbrown.github.io/quechua/ns#year> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#year> .
 <https://scbrown.github.io/quechua/ns> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns> .
 <https://w3id.org/intigraph/quechua/ns#APIEndpoint> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/EntryPoint> .
@@ -708,6 +723,9 @@
 <https://w3id.org/intigraph/quechua/ns#IncidentClass> <http://www.w3.org/2000/01/rdf-schema#label> "IncidentClass" .
 <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/2000/01/rdf-schema#label> "InternalIdentifierPattern" .
+<https://w3id.org/intigraph/quechua/ns#JobOrder> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#JobOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Instructions for a single job on a work item." .
+<https://w3id.org/intigraph/quechua/ns#JobOrder> <http://www.w3.org/2000/01/rdf-schema#label> "JobOrder" .
 <https://w3id.org/intigraph/quechua/ns#KnowledgeCertificationSeal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#KnowledgeCertificationSeal> <http://www.w3.org/2000/01/rdf-schema#label> "KnowledgeCertificationSeal" .
 <https://w3id.org/intigraph/quechua/ns#LXCContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
@@ -1051,6 +1069,9 @@
 <https://w3id.org/intigraph/quechua/ns#backs_up> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#backs_up> <http://www.w3.org/2000/01/rdf-schema#label> "backs_up" .
 <https://w3id.org/intigraph/quechua/ns#backs_up> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#before> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#before> <http://www.w3.org/2000/01/rdf-schema#comment> "Measured state before work begins." .
+<https://w3id.org/intigraph/quechua/ns#before> <http://www.w3.org/2000/01/rdf-schema#label> "before" .
 <https://w3id.org/intigraph/quechua/ns#binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#binary> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#binary> <http://www.w3.org/2000/01/rdf-schema#label> "binary" .
@@ -1099,6 +1120,9 @@
 <https://w3id.org/intigraph/quechua/ns#certificationSeal> <http://www.w3.org/2000/01/rdf-schema#label> "certificationSeal" .
 <https://w3id.org/intigraph/quechua/ns#certifiesBundle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#certifiesBundle> <http://www.w3.org/2000/01/rdf-schema#label> "certifiesBundle" .
+<https://w3id.org/intigraph/quechua/ns#check> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#check> <http://www.w3.org/2000/01/rdf-schema#comment> "Test that demonstrates whether a task or requirement is satisfied." .
+<https://w3id.org/intigraph/quechua/ns#check> <http://www.w3.org/2000/01/rdf-schema#label> "check" .
 <https://w3id.org/intigraph/quechua/ns#chose> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#chose> <http://www.w3.org/2000/01/rdf-schema#label> "chose" .
 <https://w3id.org/intigraph/quechua/ns#chunkOrder> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1225,6 +1249,12 @@
 <https://w3id.org/intigraph/quechua/ns#domain> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#domain> <http://www.w3.org/2000/01/rdf-schema#label> "domain" .
 <https://w3id.org/intigraph/quechua/ns#domain> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#doneAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#doneAt> <http://www.w3.org/2000/01/rdf-schema#comment> "Milestone at which the item can close." .
+<https://w3id.org/intigraph/quechua/ns#doneAt> <http://www.w3.org/2000/01/rdf-schema#label> "doneAt" .
+<https://w3id.org/intigraph/quechua/ns#doneWhen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#doneWhen> <http://www.w3.org/2000/01/rdf-schema#comment> "Measurable condition for an epic to be complete." .
+<https://w3id.org/intigraph/quechua/ns#doneWhen> <http://www.w3.org/2000/01/rdf-schema#label> "doneWhen" .
 <https://w3id.org/intigraph/quechua/ns#effect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#effect> <http://www.w3.org/2000/01/rdf-schema#label> "effect" .
 <https://w3id.org/intigraph/quechua/ns#elastic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1241,6 +1271,9 @@
 <https://w3id.org/intigraph/quechua/ns#embeddingModel> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#enabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#enabled> <http://www.w3.org/2000/01/rdf-schema#label> "enabled" .
+<https://w3id.org/intigraph/quechua/ns#endsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#endsWith> <http://www.w3.org/2000/01/rdf-schema#comment> "Deliverable that ends this job." .
+<https://w3id.org/intigraph/quechua/ns#endsWith> <http://www.w3.org/2000/01/rdf-schema#label> "endsWith" .
 <https://w3id.org/intigraph/quechua/ns#enforcedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#enforcedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The shape, policy or stored query that checks this lemma. Absent when nothing does, which is a gap to report." .
 <https://w3id.org/intigraph/quechua/ns#enforcedBy> <http://www.w3.org/2000/01/rdf-schema#label> "enforcedBy" .
@@ -1268,6 +1301,9 @@
 <https://w3id.org/intigraph/quechua/ns#executesArtifact> <http://www.w3.org/2000/01/rdf-schema#label> "executesArtifact" .
 <https://w3id.org/intigraph/quechua/ns#exemplar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#exemplar> <http://www.w3.org/2000/01/rdf-schema#label> "exemplar" .
+<https://w3id.org/intigraph/quechua/ns#expectedPath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#expectedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "File path expected to change in the job." .
+<https://w3id.org/intigraph/quechua/ns#expectedPath> <http://www.w3.org/2000/01/rdf-schema#label> "expectedPath" .
 <https://w3id.org/intigraph/quechua/ns#expiresAt> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/expires> .
 <https://w3id.org/intigraph/quechua/ns#expiresAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#expiresAt> <http://www.w3.org/2000/01/rdf-schema#label> "expiresAt" .
@@ -1332,6 +1368,12 @@
 <https://w3id.org/intigraph/quechua/ns#gateway> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#gateway> <http://www.w3.org/2000/01/rdf-schema#label> "gateway" .
 <https://w3id.org/intigraph/quechua/ns#gateway> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#givenFact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#givenFact> <http://www.w3.org/2000/01/rdf-schema#comment> "Fact supplied to the job by the author." .
+<https://w3id.org/intigraph/quechua/ns#givenFact> <http://www.w3.org/2000/01/rdf-schema#label> "givenFact" .
+<https://w3id.org/intigraph/quechua/ns#goal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#goal> <http://www.w3.org/2000/01/rdf-schema#comment> "Intended objective of a task." .
+<https://w3id.org/intigraph/quechua/ns#goal> <http://www.w3.org/2000/01/rdf-schema#label> "goal" .
 <https://w3id.org/intigraph/quechua/ns#governedAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#governedAt> <http://www.w3.org/2000/01/rdf-schema#label> "governedAt" .
 <https://w3id.org/intigraph/quechua/ns#governedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1356,6 +1398,9 @@
 <https://w3id.org/intigraph/quechua/ns#hasExtension> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#hasExtension> <http://www.w3.org/2000/01/rdf-schema#label> "hasExtension" .
 <https://w3id.org/intigraph/quechua/ns#hasExtension> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#hasRequirement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#hasRequirement> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement defined by a specification." .
+<https://w3id.org/intigraph/quechua/ns#hasRequirement> <http://www.w3.org/2000/01/rdf-schema#label> "hasRequirement" .
 <https://w3id.org/intigraph/quechua/ns#hasRole> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/org#role> .
 <https://w3id.org/intigraph/quechua/ns#hasRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#hasRole> <http://www.w3.org/2000/01/rdf-schema#label> "hasRole" .
@@ -1440,6 +1485,9 @@
 <https://w3id.org/intigraph/quechua/ns#irreversible> <http://www.w3.org/2000/01/rdf-schema#label> "irreversible" .
 <https://w3id.org/intigraph/quechua/ns#issuedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#issuedBy> <http://www.w3.org/2000/01/rdf-schema#label> "issuedBy" .
+<https://w3id.org/intigraph/quechua/ns#jobOrder> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#jobOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Order describing one job on this item." .
+<https://w3id.org/intigraph/quechua/ns#jobOrder> <http://www.w3.org/2000/01/rdf-schema#label> "jobOrder" .
 <https://w3id.org/intigraph/quechua/ns#keeper> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#keeper> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#keeper> <http://www.w3.org/2000/01/rdf-schema#label> "keeper" .
@@ -1506,6 +1554,9 @@
 <https://w3id.org/intigraph/quechua/ns#mountpoint> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#mustMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#mustMatch> <http://www.w3.org/2000/01/rdf-schema#label> "mustMatch" .
+<https://w3id.org/intigraph/quechua/ns#mustNot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#mustNot> <http://www.w3.org/2000/01/rdf-schema#comment> "Action prohibited during the job." .
+<https://w3id.org/intigraph/quechua/ns#mustNot> <http://www.w3.org/2000/01/rdf-schema#label> "mustNot" .
 <https://w3id.org/intigraph/quechua/ns#mustNotMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#mustNotMatch> <http://www.w3.org/2000/01/rdf-schema#label> "mustNotMatch" .
 <https://w3id.org/intigraph/quechua/ns#name> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/name> .
@@ -1713,6 +1764,9 @@
 <https://w3id.org/intigraph/quechua/ns#reports_to> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#repositorySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#repositorySource> <http://www.w3.org/2000/01/rdf-schema#label> "repositorySource" .
+<https://w3id.org/intigraph/quechua/ns#requirementText> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#requirementText> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement stated directly on a standalone task." .
+<https://w3id.org/intigraph/quechua/ns#requirementText> <http://www.w3.org/2000/01/rdf-schema#label> "requirementText" .
 <https://w3id.org/intigraph/quechua/ns#requires> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#requires> <http://www.w3.org/2000/01/rdf-schema#label> "requires" .
 <https://w3id.org/intigraph/quechua/ns#requiresRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1765,6 +1819,9 @@
 <https://w3id.org/intigraph/quechua/ns#runs_on> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#runs_on> <http://www.w3.org/2000/01/rdf-schema#label> "runs_on" .
 <https://w3id.org/intigraph/quechua/ns#runs_on> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#satisfies> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#satisfies> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement that the task fulfills." .
+<https://w3id.org/intigraph/quechua/ns#satisfies> <http://www.w3.org/2000/01/rdf-schema#label> "satisfies" .
 <https://w3id.org/intigraph/quechua/ns#schedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#schedule> <http://www.w3.org/2000/01/rdf-schema#label> "schedule" .
 <https://w3id.org/intigraph/quechua/ns#scopeEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1987,6 +2044,9 @@
 <https://w3id.org/intigraph/quechua/ns#visitDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#visitDate> <http://www.w3.org/2000/01/rdf-schema#label> "visitDate" .
 <https://w3id.org/intigraph/quechua/ns#visitDate> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#workLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://w3id.org/intigraph/quechua/ns#workLevel> <http://www.w3.org/2000/01/rdf-schema#comment> "Planning level of a work item, independent of its issue type." .
+<https://w3id.org/intigraph/quechua/ns#workLevel> <http://www.w3.org/2000/01/rdf-schema#label> "workLevel" .
 <https://w3id.org/intigraph/quechua/ns#year> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/datePublished> .
 <https://w3id.org/intigraph/quechua/ns#year> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#year> <http://www.w3.org/2000/01/rdf-schema#label> "year" .

@@ -1,0 +1,67 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+q:InstructionFragment a rdfs:Class ;
+    rdfs:label "InstructionFragment" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A sourced section of an instruction document for a specific audience." .
+
+q:InstructionDocumentShape a sh:NodeShape ;
+    sh:targetSubjectsOf q:hasInstructionFragment ;
+    sh:property [
+        sh:path q:hasInstructionFragment ;
+        sh:class q:InstructionFragment ;
+        sh:message "Every hasInstructionFragment link must point to a typed InstructionFragment."
+    ] .
+
+q:InstructionFragmentShape a sh:NodeShape ;
+    sh:targetClass q:InstructionFragment ;
+    sh:property [
+        sh:path q:scopeKind ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("fleet" "host" "role" "agent" "harness") ;
+        sh:message "Give exactly one scope (scopeKind) from fleet, host, role, agent or harness."
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path q:scopeKind ; sh:hasValue "fleet" ] ;
+          sh:property [ sh:path q:selector ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path q:scopeKind ; sh:in ("host" "role" "agent" "harness") ] ;
+          sh:property [ sh:path q:selector ; sh:minCount 1 ; sh:maxCount 1 ;
+                        sh:datatype xsd:string ; sh:pattern "\\S" ] ]
+    ) ;
+    sh:message "Omit the selector for fleet. Give exactly one nonblank text selector for any other scope." ;
+    sh:property [
+        sh:path schema:position ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+        sh:message "Give exactly one integer position for the fragment order."
+    ] ;
+    sh:property [
+        sh:path rdf:value ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "Give exactly one nonempty text string in rdf:value."
+    ] ;
+    sh:property [
+        sh:path rdf:value ; sh:maxLength 4000 ;
+        sh:message "Fragment text (rdf:value) exceeds 4,000 characters."
+    ] ;
+    sh:property [
+        sh:path rdf:value ;
+        sh:pattern "^([^\\r]*\\r\\n)*[^\\r]*$" ;
+        sh:message "Use LF or CRLF line endings in fragment text (rdf:value)."
+    ] ;
+    sh:property [
+        sh:path rdf:value ;
+        # A final newline ends the last line. Any character after newline 40 starts line 41.
+        sh:not [ sh:pattern "^([^\\n]*\\n){40}[\\s\\S]" ] ;
+        sh:message "Fragment text (rdf:value) exceeds 40 lines."
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "Give at least one derived-from link (prov:wasDerivedFrom) using a source record IRI."
+    ] .

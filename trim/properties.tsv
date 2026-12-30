@@ -337,3 +337,4 @@ rejectionReason	KEEP	none		free-text reason a grouped feedback call was rejected
 runsVia	KEEP	none		the dispatcher or endpoint that executes a Command
 undoneBy	KEEP	none		the Command that undoes this one
 underWarrant	KEEP	none		the warrant (an IRI) a CommandCall was made under
+hasInstructionFragment	KEEP	subPropertyOf	dcterms:hasPart	identifies the parts to assemble as instructions

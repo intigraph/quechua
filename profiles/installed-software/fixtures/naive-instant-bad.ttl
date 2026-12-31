@@ -1,0 +1,20 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> a q:SoftwareRequirement ;
+    rdfs:label "tool required at 1.9.0" ;
+    prov:wasDerivedFrom <https://example.org/installer/blob/cccccccccccccccccccccccccccccccccccccccc/pins.toml>,
+        <https://example.org/tool/1.10.0> ;
+    q:releasedVersion "1.10.0" ;
+    q:requiredFrom "2026-12-10T00:00:00"^^xsd:dateTime ;
+    q:requiredOnRole "workstation" ;
+    q:requirementFor <https://example.org/stack/member/tool> ;
+    q:reviewedPin "1.9.0" ;
+    q:sourceKind "observed" ;
+    q:sourcedAt "2026-12-10T00:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/stack/member/tool> a q:StackMember ;
+    rdfs:label "tool" ;
+    q:executableName "tool" .

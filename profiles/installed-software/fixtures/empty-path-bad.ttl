@@ -1,0 +1,44 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix qp: <https://w3id.org/intigraph/quipu/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/stack/installation/box/tool/seen/1> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/box/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/4ccfb9f800720899> ;
+    qp:originTx 1 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/requirement/tool/92b869983b499050666766b70098682c> a q:SoftwareRequirement ;
+    rdfs:label "tool required at 1.10.0" ;
+    prov:wasDerivedFrom <https://example.org/tool/1.10.0> ;
+    q:releasedVersion "1.10.0" ;
+    q:requiredFrom "2026-12-10T00:00:00+00:00"^^xsd:dateTime ;
+    q:requiredOnRole "workstation" ;
+    q:requirementFor <https://example.org/stack/member/tool> ;
+    q:sourceKind "observed" ;
+    q:sourcedAt "2026-12-10T00:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/stack/installation/box/tool> a q:HostProgramPair ;
+    rdfs:label "tool on box" ;
+    q:installHost <https://example.org/stack/host/box> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/box/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/box/tool> .
+
+<https://example.org/stack/state/4ccfb9f800720899> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 0 ;
+    q:searchedPath "" .
+
+<https://example.org/stack/member/tool> a q:StackMember ;
+    rdfs:label "tool" ;
+    q:executableName "tool" .

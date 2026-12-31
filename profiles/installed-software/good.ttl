@@ -1,0 +1,25 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix ex: <https://example.org/inventory/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:program a q:StackMember ; rdfs:label "Tool" ; q:executableName "tool" .
+ex:requirement a q:SoftwareRequirement ; rdfs:label "Tool requirement" ;
+    q:sourceKind "observed" ; q:requirementFor ex:program ;
+    q:releasedVersion "1.10.0" ; q:reviewedPin "1.9.0" ;
+    q:requiredFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    q:sourcedAt "2026-01-02T01:00:00+01:00"^^xsd:dateTime ;
+    q:requiredOnRole "workstation" ; prov:wasDerivedFrom ex:release .
+ex:machine q:stackRole "workstation" .
+ex:pair a q:InstallationTarget ; rdfs:label "Tool inventory" ;
+    q:installHost ex:machine ; q:installMember ex:program .
+ex:empty a q:InstallState ; rdfs:label "Absent" ;
+    q:searchedPath "/bin" ; q:copiesFound 0 .
+ex:found a q:InstallState ; rdfs:label "Two copies" ;
+    q:searchedPath "/bin" ; q:copiesFound 2 ; q:installedCopy ex:first, ex:other .
+ex:first a q:InstalledCopy ; q:installedPath "/bin/tool" ;
+    schema:softwareVersion "1.9.0" ; q:onSearchedPath true ; q:pathOrder 1 .
+ex:other a q:InstalledCopy ; q:installedPath "/opt/bin/tool" ;
+    q:onSearchedPath false .

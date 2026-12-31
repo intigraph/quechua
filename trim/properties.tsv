@@ -337,3 +337,20 @@ rejectionReason	KEEP	none		free-text reason a grouped feedback call was rejected
 runsVia	KEEP	none		the dispatcher or endpoint that executes a Command
 undoneBy	KEEP	none		the Command that undoes this one
 underWarrant	KEEP	none		the warrant (an IRI) a CommandCall was made under
+executableName	KEEP	none		Command name to look up on PATH.
+requirementFor	KEEP	subPropertyOf	dcterms:subject	Program governed by the requirement.
+releasedVersion	KEEP	none		Latest published version seen by the requirement.
+reviewedPin	KEEP	none		Reviewed version overriding the release when present.
+requiredFrom	KEEP	none		Instant the required version took effect.
+sourcedAt	KEEP	none		Latest input instant across release, pin and role map.
+requiredOnRole	KEEP	none		Host role requiring this program.
+stackRole	KEEP	none		Role the host performs in the stack.
+installHost	KEEP	none		Computer side of the pair.
+installMember	KEEP	none		Program side of the pair.
+installState	KEEP	none		Latest reported value for the pair.
+copiesFound	KEEP	none		Number of copies found including those outside PATH.
+searchedPath	KEEP	none		Exact ordered PATH string searched, even on a miss.
+installedCopy	KEEP	subPropertyOf	dcterms:hasPart	Copy found in this inventory.
+installedPath	KEEP	none		Absolute filesystem path of the executable.
+onSearchedPath	KEEP	none		Whether the containing directory occurs on the searched PATH.
+pathOrder	KEEP	none		One-based rank among copies on PATH in lookup order.

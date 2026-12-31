@@ -1,0 +1,96 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+q:StackMember a rdfs:Class ;
+    rdfs:label "StackMember" ;
+    rdfs:comment "Separately released program in a stack." .
+
+q:executableName a rdf:Property ;
+    rdfs:label "executableName" ; rdfs:range xsd:string ;
+    rdfs:comment "Command name to look up on PATH." .
+
+q:SoftwareRequirement a rdfs:Class ;
+    rdfs:label "SoftwareRequirement" ;
+    rdfs:comment "Immutable release, pin and role requirement for one program." .
+
+q:requirementFor a rdf:Property ;
+    rdfs:label "requirementFor" ; rdfs:range q:StackMember ;
+    rdfs:comment "Program governed by the requirement." .
+
+q:releasedVersion a rdf:Property ;
+    rdfs:label "releasedVersion" ; rdfs:range xsd:string ;
+    rdfs:comment "Latest published version seen by the requirement." .
+
+q:reviewedPin a rdf:Property ;
+    rdfs:label "reviewedPin" ; rdfs:range xsd:string ;
+    rdfs:comment "Reviewed version overriding the release when present." .
+
+q:requiredFrom a rdf:Property ;
+    rdfs:label "requiredFrom" ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Instant the required version took effect." .
+
+q:sourcedAt a rdf:Property ;
+    rdfs:label "sourcedAt" ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Latest input instant across release, pin and role map." .
+
+q:requiredOnRole a rdf:Property ;
+    rdfs:label "requiredOnRole" ; rdfs:range xsd:string ;
+    rdfs:comment "Host role requiring this program." .
+
+q:stackRole a rdf:Property ;
+    rdfs:label "stackRole" ; rdfs:range xsd:string ;
+    rdfs:comment "Role the host performs in the stack." .
+
+q:InstallationTarget a rdfs:Class ;
+    rdfs:label "InstallationTarget" ;
+    rdfs:comment "Host and program pair even when absent." .
+
+q:installHost a rdf:Property ;
+    rdfs:label "installHost" ; rdfs:range q:InstallationHost ;
+    rdfs:comment "Computer side of the pair." .
+
+q:installMember a rdf:Property ;
+    rdfs:label "installMember" ; rdfs:range q:StackMember ;
+    rdfs:comment "Program side of the pair." .
+
+q:installState a rdf:Property ;
+    rdfs:label "installState" ; rdfs:range q:InstallState ;
+    rdfs:comment "Latest reported value for the pair." .
+
+q:InstallState a rdfs:Class ;
+    rdfs:label "InstallState" ;
+    rdfs:comment "Immutable inventory of copies from one search." .
+
+q:copiesFound a rdf:Property ;
+    rdfs:label "copiesFound" ; rdfs:range xsd:integer ;
+    rdfs:comment "Number of copies found including those outside PATH." .
+
+q:searchedPath a rdf:Property ;
+    rdfs:label "searchedPath" ; rdfs:range xsd:string ;
+    rdfs:comment "Exact ordered PATH string searched, even on a miss." .
+
+q:installedCopy a rdf:Property ;
+    rdfs:label "installedCopy" ; rdfs:range q:InstalledCopy ;
+    rdfs:comment "Copy found in this inventory." .
+
+q:InstalledCopy a rdfs:Class ;
+    rdfs:label "InstalledCopy" ;
+    rdfs:comment "One executable instance at one path in a result." .
+
+q:installedPath a rdf:Property ;
+    rdfs:label "installedPath" ; rdfs:range xsd:string ;
+    rdfs:comment "Absolute filesystem path of the executable." .
+
+q:onSearchedPath a rdf:Property ;
+    rdfs:label "onSearchedPath" ; rdfs:range xsd:boolean ;
+    rdfs:comment "Whether the containing directory occurs on the searched PATH." .
+
+q:pathOrder a rdf:Property ;
+    rdfs:label "pathOrder" ; rdfs:range xsd:integer ;
+    rdfs:comment "One-based rank among copies on PATH in lookup order." .
+
+q:InstallationHost a rdfs:Class ;
+    rdfs:label "InstallationHost" ;
+    rdfs:comment "Physical or virtual execution environment searched for programs." .

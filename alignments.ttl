@@ -3,6 +3,7 @@
 # inferential, which is why this is a separate file: loading it is opt-in.
 @prefix cred: <https://www.w3.org/2018/credentials#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix quechua: <https://scbrown.github.io/quechua/ns#> .
@@ -53,9 +54,15 @@ quechua:GovernedPerson rdfs:subClassOf schema:Person .
 
 quechua:GovernedSchedule rdfs:subClassOf schema:Schedule .
 
+quechua:HostProgramPair rdfs:subClassOf prov:Entity .
+
 quechua:Incident rdfs:subClassOf prov:Activity .
 
 quechua:IncidentClass rdfs:subClassOf quechua:FailureKnowledge .
+
+quechua:InstallState rdfs:subClassOf prov:Entity .
+
+quechua:InstalledCopy rdfs:subClassOf schema:SoftwareApplication .
 
 quechua:InternalIdentifierPattern rdfs:subClassOf quechua:TextRule .
 
@@ -91,6 +98,10 @@ quechua:ScheduledJob rdfs:subClassOf schema:Action .
 
 quechua:Selector rdfs:subClassOf prov:Entity .
 
+quechua:SoftwareRequirement rdfs:subClassOf prov:Entity .
+
+quechua:StackMember rdfs:subClassOf schema:SoftwareApplication .
+
 quechua:Step rdfs:subClassOf schema:Action .
 
 quechua:Trajectory rdfs:subClassOf prov:Entity .
@@ -111,9 +122,13 @@ quechua:WorkflowDefinition rdfs:subClassOf prov:Plan .
 
 quechua:WorkflowRun rdfs:subClassOf prov:Activity .
 
+quechua:installedCopy rdfs:subPropertyOf dcterms:hasPart .
+
 quechua:issuedBy skos:closeMatch cred:issuer .
 
 quechua:refines rdfs:subPropertyOf prov:wasRevisionOf .
+
+quechua:requirementFor rdfs:subPropertyOf dcterms:subject .
 
 quechua:result skos:closeMatch sosa:hasResult .
 

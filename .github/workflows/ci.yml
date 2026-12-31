@@ -26,6 +26,8 @@ jobs:
         run: uv run --locked --script scripts/check_catalog.py --selftest
       - name: Validate candidate stable namespace and identity controls
         run: uv run --locked --script scripts/publish_stable_namespace.py --selftest
+      - name: Check stable namespace compatibility for consumers
+        run: uv run --locked --script scripts/test-stable-consumer.py
       - name: Verify release publication boundaries
         run: uv run --locked --script scripts/test_release_workflow.py
       - name: Validate shapes, examples and failure controls
@@ -38,6 +40,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate scheduled-job profile and refusal controls
         run: uv run --locked --script scripts/check_scheduled_jobs.py
+      - name: Validate installed software examples offline
+        run: uv run --locked --script scripts/check_installed_software.py
       - name: Validate closed feedback profile and refusal controls
         run: uv run --locked --script scripts/check_feedback_profile.py
       - name: Validate capability admission profile and source parity

@@ -1,0 +1,11 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix ex: <https://example.org/inventory/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:empty a q:InstallState ; rdfs:label "Contradiction" ;
+    q:searchedPath "/bin" ; q:copiesFound 0 ; q:installedCopy ex:first .
+ex:missing a q:InstallState ; rdfs:label "Missing copy" ;
+    q:searchedPath "/bin" ; q:copiesFound 1 .
+ex:first a q:InstalledCopy ; q:installedPath "/bin/tool" ; q:onSearchedPath true .
+ex:other a q:InstalledCopy ; q:installedPath "/opt/bin/tool" ;
+    q:onSearchedPath false ; q:pathOrder 1 .

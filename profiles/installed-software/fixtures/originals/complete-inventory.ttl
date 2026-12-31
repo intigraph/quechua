@@ -1,0 +1,351 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix qp: <https://w3id.org/intigraph/quipu/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/stack/host/bystander> q:stackRole "other" .
+
+<https://example.org/stack/host/silent> q:stackRole "workstation" .
+
+<https://example.org/stack/installation/ahead/tool/seen/3> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/ahead/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/1fd6a7f8a5f334f0> ;
+    qp:originTx 3 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/behind/tool/seen/2> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/behind/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/cfb72a64b0b8ba28> ;
+    qp:originTx 2 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/current/tool/seen/1> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/current/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/e77090f2eda7883f> ;
+    qp:originTx 1 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/dev/tool/seen/8> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/dev/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/a0612c7a7f3bf286> ;
+    qp:originTx 8 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/history/tool/seen/10> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T04:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/history/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/dda06f2d6d811c52> ;
+    qp:originTx 10 ;
+    qp:recordedOn "2026-12-23T04:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/history/tool/seen/9> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T05:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/history/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/58942e48ba2f5a5a> ;
+    qp:originTx 9 ;
+    qp:recordedOn "2026-12-23T05:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/missing/tool/seen/4> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/missing/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/ee30a339ac01d4c3> ;
+    qp:originTx 4 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/stale/tool/seen/6> a qp:FluentObservation ;
+    qp:asOf "2026-12-20T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/stale/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/fe6680d2be68c64a> ;
+    qp:originTx 6 ;
+    qp:recordedOn "2026-12-20T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/twice/tool/seen/5> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/twice/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/63c75d7085a17f31> ;
+    qp:originTx 5 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/installation/unread/tool/seen/7> a qp:FluentObservation ;
+    qp:asOf "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:forFluent <https://example.org/stack/installation/unread/tool/fluent> ;
+    qp:observationValue <https://example.org/stack/state/d996563615e9ef8c> ;
+    qp:originTx 7 ;
+    qp:recordedOn "2026-12-23T06:00:00+00:00"^^xsd:dateTime ;
+    qp:writer <urn:example:reporter> .
+
+<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> a q:SoftwareRequirement ;
+    rdfs:label "tool required at 1.9.0" ;
+    prov:wasDerivedFrom <https://example.org/installer/blob/cccccccccccccccccccccccccccccccccccccccc/pins.toml>,
+        <https://example.org/tool/1.10.0> ;
+    q:releasedVersion "1.10.0" ;
+    q:requiredFrom "2026-12-10T00:00:00+00:00"^^xsd:dateTime ;
+    q:requiredOnRole "workstation" ;
+    q:requirementFor <https://example.org/stack/member/tool> ;
+    q:reviewedPin "1.9.0" ;
+    q:sourceKind "observed" ;
+    q:sourcedAt "2026-12-10T00:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/stack/host/ahead> q:stackRole "workstation" .
+
+<https://example.org/stack/host/behind> q:stackRole "workstation" .
+
+<https://example.org/stack/host/current> q:stackRole "workstation" .
+
+<https://example.org/stack/host/dev> q:stackRole "workstation" .
+
+<https://example.org/stack/host/history> q:stackRole "workstation" .
+
+<https://example.org/stack/host/missing> q:stackRole "workstation" .
+
+<https://example.org/stack/host/stale> q:stackRole "workstation" .
+
+<https://example.org/stack/host/twice> q:stackRole "workstation" .
+
+<https://example.org/stack/host/unread> q:stackRole "workstation" .
+
+<https://example.org/stack/installation/ahead/tool> a q:HostProgramPair ;
+    rdfs:label "tool on ahead" ;
+    q:installHost <https://example.org/stack/host/ahead> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/ahead/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/ahead/tool> .
+
+<https://example.org/stack/installation/behind/tool> a q:HostProgramPair ;
+    rdfs:label "tool on behind" ;
+    q:installHost <https://example.org/stack/host/behind> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/behind/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/behind/tool> .
+
+<https://example.org/stack/installation/current/tool> a q:HostProgramPair ;
+    rdfs:label "tool on current" ;
+    q:installHost <https://example.org/stack/host/current> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/current/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/current/tool> .
+
+<https://example.org/stack/installation/dev/tool> a q:HostProgramPair ;
+    rdfs:label "tool on dev" ;
+    q:installHost <https://example.org/stack/host/dev> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/dev/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/dev/tool> .
+
+<https://example.org/stack/installation/history/tool> a q:HostProgramPair ;
+    rdfs:label "tool on history" ;
+    q:installHost <https://example.org/stack/host/history> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/missing/tool> a q:HostProgramPair ;
+    rdfs:label "tool on missing" ;
+    q:installHost <https://example.org/stack/host/missing> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/missing/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/missing/tool> .
+
+<https://example.org/stack/installation/stale/tool> a q:HostProgramPair ;
+    rdfs:label "tool on stale" ;
+    q:installHost <https://example.org/stack/host/stale> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/stale/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/stale/tool> .
+
+<https://example.org/stack/installation/twice/tool> a q:HostProgramPair ;
+    rdfs:label "tool on twice" ;
+    q:installHost <https://example.org/stack/host/twice> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/twice/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/twice/tool> .
+
+<https://example.org/stack/installation/unread/tool> a q:HostProgramPair ;
+    rdfs:label "tool on unread" ;
+    q:installHost <https://example.org/stack/host/unread> ;
+    q:installMember <https://example.org/stack/member/tool> .
+
+<https://example.org/stack/installation/unread/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/unread/tool> .
+
+<https://example.org/stack/state/1fd6a7f8a5f334f0> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/1fd6a7f8a5f334f0/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/1fd6a7f8a5f334f0/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.10.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/58942e48ba2f5a5a> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/58942e48ba2f5a5a/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/58942e48ba2f5a5a/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.8.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/63c75d7085a17f31> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 2 ;
+    q:installedCopy <https://example.org/stack/state/63c75d7085a17f31/1>,
+        <https://example.org/stack/state/63c75d7085a17f31/2> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/63c75d7085a17f31/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.9.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/63c75d7085a17f31/2> a q:InstalledCopy ;
+    schema:softwareVersion "1.2.0" ;
+    q:installedPath "/opt/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 2 .
+
+<https://example.org/stack/state/a0612c7a7f3bf286> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/a0612c7a7f3bf286/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/a0612c7a7f3bf286/1> a q:InstalledCopy ;
+    schema:softwareVersion "main-a9fbca5" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/cfb72a64b0b8ba28> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/cfb72a64b0b8ba28/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/cfb72a64b0b8ba28/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.8.12" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/d996563615e9ef8c> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/d996563615e9ef8c/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/d996563615e9ef8c/1> a q:InstalledCopy ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/dda06f2d6d811c52> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/dda06f2d6d811c52/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/dda06f2d6d811c52/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.9.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/e77090f2eda7883f> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/e77090f2eda7883f/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/e77090f2eda7883f/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.9.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/state/ee30a339ac01d4c3> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 0 ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/fe6680d2be68c64a> a q:InstallState ;
+    rdfs:label "state" ;
+    q:copiesFound 1 ;
+    q:installedCopy <https://example.org/stack/state/fe6680d2be68c64a/1> ;
+    q:searchedPath "/usr/local/bin:/opt/bin:/usr/bin:/bin" .
+
+<https://example.org/stack/state/fe6680d2be68c64a/1> a q:InstalledCopy ;
+    schema:softwareVersion "1.9.0" ;
+    q:installedPath "/usr/local/bin/tool" ;
+    q:onSearchedPath true ;
+    q:pathOrder 1 .
+
+<https://example.org/stack/installation/history/tool/fluent> a qp:Fluent ;
+    qp:currentValuePolicy "latest" ;
+    qp:inGraph <urn:example:graph:stack> ;
+    qp:propertyShape q:InstallStateFluent ;
+    qp:slotPredicate q:installState ;
+    qp:slotSubject <https://example.org/stack/installation/history/tool> .
+
+<https://example.org/stack/member/tool> a q:StackMember ;
+    rdfs:label "tool" ;
+    q:executableName "tool" .

@@ -2,20 +2,15 @@
 # requires-python = ">=3.12"
 # dependencies = ["rdflib==7.1.4", "pyshacl==0.30.1"]
 # ///
-"""Check local inventory examples and optionally replay a trusted source suite."""
-import argparse
+"""Check the installed software profile against its examples and recorded cases."""
 import json
 import re
-import runpy
 import shutil
 import tempfile
-import unittest
-from collections import Counter
 from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, RDF, RDFS, SH, URIRef
-from rdflib.compare import isomorphic
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "profiles/installed-software"
@@ -23,6 +18,7 @@ Q = Namespace("https://w3id.org/intigraph/quechua/ns#")
 QP = Namespace("https://w3id.org/intigraph/quipu/ns#")
 EX = Namespace("https://example.org/inventory/")
 OLDER = "scbrown.github.io"
+CASES = (26, 24)  # conforming, rejected
 
 
 def check_address(profile):
@@ -33,7 +29,7 @@ def check_address(profile):
             sentences = re.split(r"(?<=[.!?])\s+|\n\s*\n|\n(?=[|#])", text)
             text = "\n".join(s for s in sentences if "older address" not in " ".join(s.split()))
         if OLDER in text:
-            raise ValueError(f"{path.name} contains the older address {OLDER}")
+            raise ValueError(f"{path.relative_to(profile)} contains the older address {OLDER}")
 
 
 def check_address_controls():
@@ -81,56 +77,88 @@ def check_examples(shapes, mapping):
     print("Inventory catalog, map targets, fluent and both branches of each alternative verified")
 
 
-def replay(source, shapes, mapping):
-    suite = runpy.run_path(str(source / "tests/test_stack_inventory.py"))
-    original = Graph().parse(source / "shapes/stack-inventory.shapes.ttl")
+def check_cases(folder, shapes):
+    """Every recorded case must be present, unchanged and give its recorded verdict."""
+    expected = json.loads((folder / "expected.json").read_text())
+    present = {str(p.relative_to(folder)) for p in folder.rglob("*") if p.is_file()} - {"expected.json"}
+    recorded = {f"{name}.ttl" for name in expected}
+    recorded |= {f"originals/{case['from']}.ttl" for case in expected.values()}
+    if recorded - present:
+        raise ValueError(f"missing case {sorted(recorded - present)}")
+    if present - recorded:
+        raise ValueError(f"extra case {sorted(present - recorded)}")
+    verdicts = [case["conforms"] for case in expected.values()]
+    counts = (verdicts.count(True), verdicts.count(False))
+    if counts != CASES or len(verdicts) != sum(CASES):
+        raise ValueError(f"expected {CASES} conforming and rejected cases, found {counts}")
+    for name, case in expected.items():
+        data = Graph().parse(folder / f"{name}.ttl")
+        original = set(Graph().parse(folder / f"originals/{case['from']}.ttl"))
+        removed, added = (set(Graph().parse(data="\n".join(case[key]), format="nt")) for key in ("removed", "added"))
+        if not removed <= original or set(data) != (original - removed) | added:
+            raise ValueError(f"changed case {name}")
+        actual, _, message = validate(data, shacl_graph=Graph() + shapes)
+        if actual is not case["conforms"]:
+            raise ValueError(f"wrong verdict for {name}: {message}")
 
-    def translate(graph):
-        result = Graph()
-        for triple in graph:
-            result.add(tuple(mapping.get(term, term) for term in triple))
-        return result
 
-    # The host class appears solely as a range, so it is deliberately not mapped.
-    install_host = next(old for old, new in mapping.items() if new == Q.installHost)
-    (host,) = original.objects(install_host, RDFS.range)
-    assert host not in mapping and not list(original.predicate_objects(host))
-    assert list(original.subject_predicates(host)) == [(install_host, RDFS.range)]
-    # Exclude only vocabulary declarations, retaining every anonymous constraint.
-    declarations = set(original.subjects(RDF.type, RDFS.Class))
-    declarations.update(original.subjects(RDF.type, RDF.Property))
-    assert declarations <= mapping.keys()
-    rules = Graph()
-    for triple in original:
-        if triple[0] not in declarations:
-            rules.add(triple)
-    assert isomorphic(translate(rules), shapes), "Mapped constraints or fluent differ"
-    counts = Counter()
+def check_case_controls(shapes):
+    """A missing, extra or changed case and a wrong verdict must each be refused."""
+    source = PROFILE / "fixtures"
+    check_cases(source, shapes)
+    good, bad = "no-role-good", "no-role-bad"
 
-    class Parity(suite["Shapes"]):
-        def conforms(self, turtle):
-            expected = super().conforms(turtle)
-            data = Graph().parse(data=turtle, format="turtle")
-            actual, _, message = validate(translate(data), shacl_graph=shapes)
-            self.assertEqual(actual, expected, message)
-            counts[actual] += 1
-            return actual
+    def edit_index(folder, change):
+        path = folder / "expected.json"
+        index = json.loads(path.read_text())
+        change(index)
+        path.write_text(json.dumps(index))
 
-    result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Parity))
-    assert result.wasSuccessful() and not result.skipped
-    assert counts == {True: 26, False: 24}, counts
-    print("Mapped rules identical. Source parity for 26 conforming and 24 rejected inputs.")
+    def missing(folder):
+        (folder / f"{bad}.ttl").unlink()
+
+    def dropped(folder):
+        missing(folder)
+        edit_index(folder, lambda index: index.pop(bad))
+
+    def extra(folder):
+        shutil.copy(folder / f"{bad}.ttl", folder / "unrecorded.ttl")
+
+    def changed(folder):
+        path = folder / f"{bad}.ttl"
+        text = path.read_text()
+        assert '"1.9.0"' in text
+        path.write_text(text.replace('"1.9.0"', '"1.9.1"'))
+
+    def swapped(folder):
+        # Swapping two verdicts keeps the totals, so only validation can notice.
+        edit_index(folder, lambda index: (
+            index[good].update(conforms=False), index[bad].update(conforms=True)))
+
+    controls = (
+        (missing, "missing case"), (dropped, "conforming and rejected cases"),
+        (extra, "extra case"), (changed, f"changed case {bad}"), (swapped, "wrong verdict for no-role"),
+    )
+    for damage, reason in controls:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "fixtures"
+            shutil.copytree(source, copy)
+            damage(copy)
+            try:
+                check_cases(copy, shapes)
+            except ValueError as error:
+                assert reason in str(error), error
+            else:
+                raise AssertionError(f"{damage.__name__} control accepted")
+    print(f"{CASES[0]} conforming and {CASES[1]} rejected cases verified; "
+          f"{len(controls)} damaged copies refused")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, help="Trusted Camayoc checkout (runs its test code)")
-    args = parser.parse_args()
     shapes = Graph().parse(PROFILE / "shapes.ttl")
     names = json.loads((PROFILE / "iri-map.json").read_text())
     mapping = {URIRef(old): URIRef(new) for old, new in names.items()}
     # Keep the comparison graph pristine when pySHACL expands its input.
     check_examples(Graph() + shapes, mapping)
     check_address_controls()
-    if args.source:
-        replay(args.source.resolve(), shapes, mapping)
+    check_case_controls(shapes)

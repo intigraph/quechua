@@ -88,10 +88,17 @@ a producer convention. SHACL checks nonempty text.
 
 From the repository root run
 `uv run --locked --script scripts/check_installed_software.py`.
-Append `--source PATH` for a trusted local Camayoc checkout containing
-`tests/test_stack_inventory.py` and `shapes/stack-inventory.shapes.ttl`.
-This also compares the entire mapped constraint and fluent graph up to blank
-node identity and replays the source Shapes suite. The two complete examples
-and 24 good/broken pairs must agree on all 50 validations. Every run also
-refuses a profile file that contains the older address, except a README
-sentence that explains it.
+It validates the 50 recorded cases in `fixtures/` and compares each verdict
+with `fixtures/expected.json`: 26 conform and 24 are rejected. That file also
+names the graph in `fixtures/originals/` each case starts from and the
+statements it removes or adds. A missing, extra or changed case fails the
+check, and so does a wrong verdict.
+
+The cases are the inputs that `tests/test_stack_inventory.py` validates in
+https://github.com/intigraph/camayoc at commit
+`7b551cef6bccf54d46b418e7729555d33904a4d0`, with the verdicts recorded there.
+They were exported once with the names translated by `iri-map.json`, and one
+placeholder property that is not a term was moved to `https://example.org/stack/x`.
+
+The check also refuses a profile file that contains the older address,
+except a README sentence that explains it.

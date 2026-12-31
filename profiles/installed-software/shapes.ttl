@@ -37,8 +37,8 @@ q:StackRoleShape a sh:NodeShape ;
     sh:nodeKind sh:IRI ;
     sh:property [ sh:path q:stackRole ; sh:datatype xsd:string ; sh:pattern "^[a-z][a-z0-9-]*$" ] .
 
-q:InstallationTargetShape a sh:NodeShape ;
-    sh:targetClass q:InstallationTarget ;
+q:HostProgramPairShape a sh:NodeShape ;
+    sh:targetClass q:HostProgramPair ;
     sh:nodeKind sh:IRI ;
     sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path q:installHost ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
@@ -78,10 +78,10 @@ q:InstalledCopyShape a sh:NodeShape ;
     ) .
 
 # The fluent declaration Quipu's native writer resolves (property_shape in
-# POST /fluent/observations). It selects InstallationTarget, so the pair must be
+# POST /fluent/observations). It selects HostProgramPair, so the pair must be
 # typed in the inventory graph before its first observation. The
 # current-value policy is the only thing it adds.
 q:InstallStateFluent
     sh:path q:installState ;
-    sh:targetClass q:InstallationTarget ;
+    sh:targetClass q:HostProgramPair ;
     qp:currentValuePolicy "latest" .

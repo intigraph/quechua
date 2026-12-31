@@ -5,7 +5,10 @@
 """Check local inventory examples and optionally replay a trusted source suite."""
 import argparse
 import json
+import re
 import runpy
+import shutil
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -19,6 +22,37 @@ PROFILE = ROOT / "profiles/installed-software"
 Q = Namespace("https://w3id.org/intigraph/quechua/ns#")
 QP = Namespace("https://w3id.org/intigraph/quipu/ns#")
 EX = Namespace("https://example.org/inventory/")
+OLDER = "scbrown.github.io"
+
+
+def check_address(profile):
+    """Refuse the older address, except where a README sentence explains it."""
+    for path in sorted(p for p in profile.rglob("*") if p.is_file()):
+        text = path.read_text()
+        if path == profile / "README.md":
+            sentences = re.split(r"(?<=[.!?])\s+|\n\s*\n|\n(?=[|#])", text)
+            text = "\n".join(s for s in sentences if "older address" not in " ".join(s.split()))
+        if OLDER in text:
+            raise ValueError(f"{path.name} contains the older address {OLDER}")
+
+
+def check_address_controls():
+    """One bad line in any profile file, the README included, must be refused."""
+    check_address(PROFILE)
+    names = sorted(str(p.relative_to(PROFILE)) for p in PROFILE.rglob("*") if p.is_file())
+    for name in names:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "profile"
+            shutil.copytree(PROFILE, copy)
+            with (copy / name).open("a") as handle:
+                handle.write(f"\n<https://{OLDER}/quechua/ns#StackMember> .\n")
+            try:
+                check_address(copy)
+            except ValueError as error:
+                assert name in str(error), error
+            else:
+                raise AssertionError(f"older address accepted in {name}")
+    print(f"Older address absent; one bad line refused in each of {len(names)} files")
 
 
 def check_examples(shapes, mapping):
@@ -26,11 +60,13 @@ def check_examples(shapes, mapping):
     vocabulary = Graph().parse(PROFILE / "vocabulary.ttl")
     assert not vocabulary - catalog
     assert not list(vocabulary.triples((None, RDFS.domain, None)))
+    for graph in (vocabulary, catalog):
+        assert not list(graph.objects(Q.installHost, RDFS.range))
     targets = set(vocabulary.subjects()) | set(shapes.subjects(RDF.type, SH.NodeShape))
     targets.update((Q.sourceKind, Q.InstallStateFluent, URIRef("https://schema.org/softwareVersion")))
     assert set(mapping.values()) == targets and len(mapping) == len(targets)
     assert set(shapes.predicate_objects(Q.InstallStateFluent)) == {
-        (SH.path, Q.installState), (SH.targetClass, Q.InstallationTarget),
+        (SH.path, Q.installState), (SH.targetClass, Q.HostProgramPair),
         (QP.currentValuePolicy, Literal("latest")),
     }
     good = Graph().parse(PROFILE / "good.ttl")
@@ -55,8 +91,11 @@ def replay(source, shapes, mapping):
             result.add(tuple(mapping.get(term, term) for term in triple))
         return result
 
-    # The host appears solely in a range declaration, outside the rules.
-    assert (Q.installHost, RDFS.range, Q.InstallationHost) in translate(original)
+    # The host class appears solely as a range, so it is deliberately not mapped.
+    install_host = next(old for old, new in mapping.items() if new == Q.installHost)
+    (host,) = original.objects(install_host, RDFS.range)
+    assert host not in mapping and not list(original.predicate_objects(host))
+    assert list(original.subject_predicates(host)) == [(install_host, RDFS.range)]
     # Exclude only vocabulary declarations, retaining every anonymous constraint.
     declarations = set(original.subjects(RDF.type, RDFS.Class))
     declarations.update(original.subjects(RDF.type, RDF.Property))
@@ -92,5 +131,6 @@ if __name__ == "__main__":
     mapping = {URIRef(old): URIRef(new) for old, new in names.items()}
     # Keep the comparison graph pristine when pySHACL expands its input.
     check_examples(Graph() + shapes, mapping)
+    check_address_controls()
     if args.source:
         replay(args.source.resolve(), shapes, mapping)

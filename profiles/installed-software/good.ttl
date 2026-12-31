@@ -13,7 +13,7 @@ ex:requirement a q:SoftwareRequirement ; rdfs:label "Tool requirement" ;
     q:sourcedAt "2026-01-02T01:00:00+01:00"^^xsd:dateTime ;
     q:requiredOnRole "workstation" ; prov:wasDerivedFrom ex:release .
 ex:machine q:stackRole "workstation" .
-ex:pair a q:InstallationTarget ; rdfs:label "Tool inventory" ;
+ex:pair a q:HostProgramPair ; rdfs:label "Tool inventory" ;
     q:installHost ex:machine ; q:installMember ex:program .
 ex:empty a q:InstallState ; rdfs:label "Absent" ;
     q:searchedPath "/bin" ; q:copiesFound 0 .

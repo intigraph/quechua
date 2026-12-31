@@ -154,7 +154,6 @@ GovernedSchedule	KEEP	subClassOf	schema:Schedule	governed parent class: a policy
 Lemma	KEEP	subClassOf	prov:Entity	one condition a competency question depends on
 StackMember	KEEP	subClassOf	schema:SoftwareApplication	Separately released program in a stack.
 SoftwareRequirement	KEEP	subClassOf	prov:Entity	Immutable release, pin and role requirement for one program.
-InstallationTarget	KEEP	subClassOf	prov:Entity	Host and program pair even when absent.
-InstallState	KEEP	subClassOf	prov:Entity	Immutable inventory of copies from one search.
+HostProgramPair	KEEP	subClassOf	prov:Entity	Host and program pair even when absent.
+InstallState	KEEP	subClassOf	prov:Entity	Immutable inventory of copies from one search, named by its content.
 InstalledCopy	KEEP	subClassOf	schema:SoftwareApplication	One executable instance at one path in a result.
-InstallationHost	KEEP	subClassOf	prov:Entity	Physical or virtual execution environment searched for programs.

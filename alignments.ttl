@@ -54,15 +54,13 @@ quechua:GovernedPerson rdfs:subClassOf schema:Person .
 
 quechua:GovernedSchedule rdfs:subClassOf schema:Schedule .
 
+quechua:HostProgramPair rdfs:subClassOf prov:Entity .
+
 quechua:Incident rdfs:subClassOf prov:Activity .
 
 quechua:IncidentClass rdfs:subClassOf quechua:FailureKnowledge .
 
 quechua:InstallState rdfs:subClassOf prov:Entity .
-
-quechua:InstallationHost rdfs:subClassOf prov:Entity .
-
-quechua:InstallationTarget rdfs:subClassOf prov:Entity .
 
 quechua:InstalledCopy rdfs:subClassOf schema:SoftwareApplication .
 

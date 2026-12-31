@@ -65,11 +65,10 @@
 <https://scbrown.github.io/quechua/ns#GovernedPerson> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#GovernedPerson> .
 <https://scbrown.github.io/quechua/ns#GovernedSchedule> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#GovernedSchedule> .
 <https://scbrown.github.io/quechua/ns#Host> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#Host> .
+<https://scbrown.github.io/quechua/ns#HostProgramPair> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#HostProgramPair> .
 <https://scbrown.github.io/quechua/ns#Incident> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#Incident> .
 <https://scbrown.github.io/quechua/ns#IncidentClass> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#IncidentClass> .
 <https://scbrown.github.io/quechua/ns#InstallState> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InstallState> .
-<https://scbrown.github.io/quechua/ns#InstallationHost> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InstallationHost> .
-<https://scbrown.github.io/quechua/ns#InstallationTarget> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InstallationTarget> .
 <https://scbrown.github.io/quechua/ns#InstalledCopy> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InstalledCopy> .
 <https://scbrown.github.io/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> .
 <https://scbrown.github.io/quechua/ns#KnowledgeCertificationSeal> <http://www.w3.org/2002/07/owl#sameAs> <https://w3id.org/intigraph/quechua/ns#KnowledgeCertificationSeal> .
@@ -725,21 +724,18 @@
 <https://w3id.org/intigraph/quechua/ns#Host> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://w3id.org/intigraph/quechua/ns#Host> <http://www.w3.org/2000/01/rdf-schema#label> "Host" .
 <https://w3id.org/intigraph/quechua/ns#Host> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/intigraph/quechua/ns#HostProgramPair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://w3id.org/intigraph/quechua/ns#HostProgramPair> <http://www.w3.org/2000/01/rdf-schema#comment> "The pairing of one host with one StackMember. The subject of the install-state fluent; it exists whether or not the member is installed." .
+<https://w3id.org/intigraph/quechua/ns#HostProgramPair> <http://www.w3.org/2000/01/rdf-schema#label> "HostProgramPair" .
 <https://w3id.org/intigraph/quechua/ns#Incident> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#Incident> <http://www.w3.org/2000/01/rdf-schema#label> "Incident" .
 <https://w3id.org/intigraph/quechua/ns#IncidentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#IncidentClass> <http://www.w3.org/2000/01/rdf-schema#label> "IncidentClass" .
 <https://w3id.org/intigraph/quechua/ns#InstallState> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#InstallState> <http://www.w3.org/2000/01/rdf-schema#comment> "Immutable inventory of copies from one search." .
+<https://w3id.org/intigraph/quechua/ns#InstallState> <http://www.w3.org/2000/01/rdf-schema#comment> "Every copy of one member that one look found on one host, on the searched PATH or outside it. An immutable value named by a digest of its content, so an unchanged host reports the same InstallState again. It carries no time and no reporter: the fluent observation does." .
 <https://w3id.org/intigraph/quechua/ns#InstallState> <http://www.w3.org/2000/01/rdf-schema#label> "InstallState" .
-<https://w3id.org/intigraph/quechua/ns#InstallationHost> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#InstallationHost> <http://www.w3.org/2000/01/rdf-schema#comment> "Physical or virtual execution environment searched for programs." .
-<https://w3id.org/intigraph/quechua/ns#InstallationHost> <http://www.w3.org/2000/01/rdf-schema#label> "InstallationHost" .
-<https://w3id.org/intigraph/quechua/ns#InstallationTarget> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#InstallationTarget> <http://www.w3.org/2000/01/rdf-schema#comment> "Host and program pair even when absent." .
-<https://w3id.org/intigraph/quechua/ns#InstallationTarget> <http://www.w3.org/2000/01/rdf-schema#label> "InstallationTarget" .
 <https://w3id.org/intigraph/quechua/ns#InstalledCopy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#InstalledCopy> <http://www.w3.org/2000/01/rdf-schema#comment> "One executable instance at one path in a result." .
+<https://w3id.org/intigraph/quechua/ns#InstalledCopy> <http://www.w3.org/2000/01/rdf-schema#comment> "One executable of a member at one path, part of one InstallState." .
 <https://w3id.org/intigraph/quechua/ns#InstalledCopy> <http://www.w3.org/2000/01/rdf-schema#label> "InstalledCopy" .
 <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#InternalIdentifierPattern> <http://www.w3.org/2000/01/rdf-schema#label> "InternalIdentifierPattern" .
@@ -925,14 +921,14 @@
 <https://w3id.org/intigraph/quechua/ns#Skill> <http://www.w3.org/2000/01/rdf-schema#label> "Skill" .
 <https://w3id.org/intigraph/quechua/ns#Skill> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#SoftwareRequirement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#SoftwareRequirement> <http://www.w3.org/2000/01/rdf-schema#comment> "Immutable release, pin and role requirement for one program." .
+<https://w3id.org/intigraph/quechua/ns#SoftwareRequirement> <http://www.w3.org/2000/01/rdf-schema#comment> "What the stack requires of one member, as read from its latest release, its reviewed pin and the reviewed role map. Immutable: a change is a new record, and the one with the latest sourcedAt is in force." .
 <https://w3id.org/intigraph/quechua/ns#SoftwareRequirement> <http://www.w3.org/2000/01/rdf-schema#label> "SoftwareRequirement" .
 <https://w3id.org/intigraph/quechua/ns#SoftwareVersion> <http://purl.org/dc/terms/isReplacedBy> <https://schema.org/SoftwareApplication> .
 <https://w3id.org/intigraph/quechua/ns#SoftwareVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#SoftwareVersion> <http://www.w3.org/2000/01/rdf-schema#label> "SoftwareVersion" .
 <https://w3id.org/intigraph/quechua/ns#SoftwareVersion> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#StackMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
-<https://w3id.org/intigraph/quechua/ns#StackMember> <http://www.w3.org/2000/01/rdf-schema#comment> "Separately released program in a stack." .
+<https://w3id.org/intigraph/quechua/ns#StackMember> <http://www.w3.org/2000/01/rdf-schema#comment> "One separately released program of the stack that a host can have installed." .
 <https://w3id.org/intigraph/quechua/ns#StackMember> <http://www.w3.org/2000/01/rdf-schema#label> "StackMember" .
 <https://w3id.org/intigraph/quechua/ns#Step> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <https://w3id.org/intigraph/quechua/ns#Step> <http://www.w3.org/2000/01/rdf-schema#label> "Step" .
@@ -1197,7 +1193,7 @@
 <https://w3id.org/intigraph/quechua/ns#contradicts> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#contradicts> <http://www.w3.org/2000/01/rdf-schema#label> "contradicts" .
 <https://w3id.org/intigraph/quechua/ns#copiesFound> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#copiesFound> <http://www.w3.org/2000/01/rdf-schema#comment> "Number of copies found including those outside PATH." .
+<https://w3id.org/intigraph/quechua/ns#copiesFound> <http://www.w3.org/2000/01/rdf-schema#comment> "How many copies the reporter found, on the searched PATH and outside it. Zero states that the member is not installed, which an absent installedCopy alone does not." .
 <https://w3id.org/intigraph/quechua/ns#copiesFound> <http://www.w3.org/2000/01/rdf-schema#label> "copiesFound" .
 <https://w3id.org/intigraph/quechua/ns#copiesFound> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/intigraph/quechua/ns#corpusWatermark> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1310,7 +1306,7 @@
 <https://w3id.org/intigraph/quechua/ns#executable> <http://www.w3.org/2000/01/rdf-schema#label> "executable" .
 <https://w3id.org/intigraph/quechua/ns#executable> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#executableName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#executableName> <http://www.w3.org/2000/01/rdf-schema#comment> "Command name to look up on PATH." .
+<https://w3id.org/intigraph/quechua/ns#executableName> <http://www.w3.org/2000/01/rdf-schema#comment> "The executable name a reporter looks for on PATH to find this StackMember." .
 <https://w3id.org/intigraph/quechua/ns#executableName> <http://www.w3.org/2000/01/rdf-schema#label> "executableName" .
 <https://w3id.org/intigraph/quechua/ns#executableName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#executesArtifact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1482,23 +1478,22 @@
 <https://w3id.org/intigraph/quechua/ns#inheritedByDelegates> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#inheritedByDelegates> <http://www.w3.org/2000/01/rdf-schema#label> "inheritedByDelegates" .
 <https://w3id.org/intigraph/quechua/ns#installHost> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#installHost> <http://www.w3.org/2000/01/rdf-schema#comment> "Computer side of the pair." .
+<https://w3id.org/intigraph/quechua/ns#installHost> <http://www.w3.org/2000/01/rdf-schema#comment> "The host of a HostProgramPair. It keeps the type it already has; this property states no range." .
 <https://w3id.org/intigraph/quechua/ns#installHost> <http://www.w3.org/2000/01/rdf-schema#label> "installHost" .
-<https://w3id.org/intigraph/quechua/ns#installHost> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/intigraph/quechua/ns#InstallationHost> .
 <https://w3id.org/intigraph/quechua/ns#installMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#installMember> <http://www.w3.org/2000/01/rdf-schema#comment> "Program side of the pair." .
+<https://w3id.org/intigraph/quechua/ns#installMember> <http://www.w3.org/2000/01/rdf-schema#comment> "The StackMember of a HostProgramPair." .
 <https://w3id.org/intigraph/quechua/ns#installMember> <http://www.w3.org/2000/01/rdf-schema#label> "installMember" .
 <https://w3id.org/intigraph/quechua/ns#installMember> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/intigraph/quechua/ns#StackMember> .
 <https://w3id.org/intigraph/quechua/ns#installState> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#installState> <http://www.w3.org/2000/01/rdf-schema#comment> "Latest reported value for the pair." .
+<https://w3id.org/intigraph/quechua/ns#installState> <http://www.w3.org/2000/01/rdf-schema#comment> "The fluent slot of a HostProgramPair: the InstallState its host last reported. Written only as a Quipu fluent observation, so every earlier report is kept." .
 <https://w3id.org/intigraph/quechua/ns#installState> <http://www.w3.org/2000/01/rdf-schema#label> "installState" .
 <https://w3id.org/intigraph/quechua/ns#installState> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/intigraph/quechua/ns#InstallState> .
 <https://w3id.org/intigraph/quechua/ns#installedCopy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#installedCopy> <http://www.w3.org/2000/01/rdf-schema#comment> "Copy found in this inventory." .
+<https://w3id.org/intigraph/quechua/ns#installedCopy> <http://www.w3.org/2000/01/rdf-schema#comment> "One copy found by an InstallState." .
 <https://w3id.org/intigraph/quechua/ns#installedCopy> <http://www.w3.org/2000/01/rdf-schema#label> "installedCopy" .
 <https://w3id.org/intigraph/quechua/ns#installedCopy> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/intigraph/quechua/ns#InstalledCopy> .
 <https://w3id.org/intigraph/quechua/ns#installedPath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#installedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "Absolute filesystem path of the executable." .
+<https://w3id.org/intigraph/quechua/ns#installedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "Absolute path of the copy on its host." .
 <https://w3id.org/intigraph/quechua/ns#installedPath> <http://www.w3.org/2000/01/rdf-schema#label> "installedPath" .
 <https://w3id.org/intigraph/quechua/ns#installedPath> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#ipAddress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1619,7 +1614,7 @@
 <https://w3id.org/intigraph/quechua/ns#onPath> <http://www.w3.org/2000/01/rdf-schema#comment> "The property whose constraints, within the enforcing node shape, check this lemma. Needed because one node shape usually enforces several lemmas." .
 <https://w3id.org/intigraph/quechua/ns#onPath> <http://www.w3.org/2000/01/rdf-schema#label> "onPath" .
 <https://w3id.org/intigraph/quechua/ns#onSearchedPath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#onSearchedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "Whether the containing directory occurs on the searched PATH." .
+<https://w3id.org/intigraph/quechua/ns#onSearchedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "Whether the copy is in a folder of its InstallState's searchedPath. False means installed, but not found when that job calls the program by name." .
 <https://w3id.org/intigraph/quechua/ns#onSearchedPath> <http://www.w3.org/2000/01/rdf-schema#label> "onSearchedPath" .
 <https://w3id.org/intigraph/quechua/ns#onSearchedPath> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#onTimeout> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1655,7 +1650,7 @@
 <https://w3id.org/intigraph/quechua/ns#path> <http://www.w3.org/2000/01/rdf-schema#label> "path" .
 <https://w3id.org/intigraph/quechua/ns#path> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#pathOrder> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#pathOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "One-based rank among copies on PATH in lookup order." .
+<https://w3id.org/intigraph/quechua/ns#pathOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Position among the copies on the searched PATH: 1 is the copy that runs when the program is called by name. A copy outside that PATH has none." .
 <https://w3id.org/intigraph/quechua/ns#pathOrder> <http://www.w3.org/2000/01/rdf-schema#label> "pathOrder" .
 <https://w3id.org/intigraph/quechua/ns#pathOrder> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/intigraph/quechua/ns#performedBy> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/prov#wasAssociatedWith> .
@@ -1775,7 +1770,7 @@
 <https://w3id.org/intigraph/quechua/ns#relativePath> <http://www.w3.org/2000/01/rdf-schema#label> "relativePath" .
 <https://w3id.org/intigraph/quechua/ns#relativePath> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#releasedVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#releasedVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "Latest published version seen by the requirement." .
+<https://w3id.org/intigraph/quechua/ns#releasedVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "The member's latest published release, as three dotted numbers without a tag prefix." .
 <https://w3id.org/intigraph/quechua/ns#releasedVersion> <http://www.w3.org/2000/01/rdf-schema#label> "releasedVersion" .
 <https://w3id.org/intigraph/quechua/ns#releasedVersion> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#repo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1795,15 +1790,15 @@
 <https://w3id.org/intigraph/quechua/ns#repositorySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#repositorySource> <http://www.w3.org/2000/01/rdf-schema#label> "repositorySource" .
 <https://w3id.org/intigraph/quechua/ns#requiredFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#requiredFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "Instant the required version took effect." .
+<https://w3id.org/intigraph/quechua/ns#requiredFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "When the required version began to apply: the commit that set the reviewed pin to it, or the release's publication where there is no pin." .
 <https://w3id.org/intigraph/quechua/ns#requiredFrom> <http://www.w3.org/2000/01/rdf-schema#label> "requiredFrom" .
 <https://w3id.org/intigraph/quechua/ns#requiredFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
 <https://w3id.org/intigraph/quechua/ns#requiredOnRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#requiredOnRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Host role requiring this program." .
+<https://w3id.org/intigraph/quechua/ns#requiredOnRole> <http://www.w3.org/2000/01/rdf-schema#comment> "A host role that needs the member. Matches stackRole on a host." .
 <https://w3id.org/intigraph/quechua/ns#requiredOnRole> <http://www.w3.org/2000/01/rdf-schema#label> "requiredOnRole" .
 <https://w3id.org/intigraph/quechua/ns#requiredOnRole> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#requirementFor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#requirementFor> <http://www.w3.org/2000/01/rdf-schema#comment> "Program governed by the requirement." .
+<https://w3id.org/intigraph/quechua/ns#requirementFor> <http://www.w3.org/2000/01/rdf-schema#comment> "The StackMember a SoftwareRequirement is about." .
 <https://w3id.org/intigraph/quechua/ns#requirementFor> <http://www.w3.org/2000/01/rdf-schema#label> "requirementFor" .
 <https://w3id.org/intigraph/quechua/ns#requirementFor> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/intigraph/quechua/ns#StackMember> .
 <https://w3id.org/intigraph/quechua/ns#requires> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1831,7 +1826,7 @@
 <https://w3id.org/intigraph/quechua/ns#reviewAfter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#reviewAfter> <http://www.w3.org/2000/01/rdf-schema#label> "reviewAfter" .
 <https://w3id.org/intigraph/quechua/ns#reviewedPin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#reviewedPin> <http://www.w3.org/2000/01/rdf-schema#comment> "Reviewed version overriding the release when present." .
+<https://w3id.org/intigraph/quechua/ns#reviewedPin> <http://www.w3.org/2000/01/rdf-schema#comment> "The version the installer's reviewed pin names. When present it is the required version; when absent the released version is." .
 <https://w3id.org/intigraph/quechua/ns#reviewedPin> <http://www.w3.org/2000/01/rdf-schema#label> "reviewedPin" .
 <https://w3id.org/intigraph/quechua/ns#reviewedPin> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#rig> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1877,7 +1872,7 @@
 <https://w3id.org/intigraph/quechua/ns#scrubCheckPass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/intigraph/quechua/ns#scrubCheckPass> <http://www.w3.org/2000/01/rdf-schema#label> "scrubCheckPass" .
 <https://w3id.org/intigraph/quechua/ns#searchedPath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#searchedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "Exact ordered PATH string searched, even on a miss." .
+<https://w3id.org/intigraph/quechua/ns#searchedPath> <http://www.w3.org/2000/01/rdf-schema#comment> "The exact value of the PATH variable the reporter's job searched, in its order: not shortened, expanded, sorted or cleaned. Present also when nothing was found, because a copy is missing only from the PATH that was searched. Two orders are two values." .
 <https://w3id.org/intigraph/quechua/ns#searchedPath> <http://www.w3.org/2000/01/rdf-schema#label> "searchedPath" .
 <https://w3id.org/intigraph/quechua/ns#searchedPath> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#selector> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1929,7 +1924,7 @@
 <https://w3id.org/intigraph/quechua/ns#source_uri> <http://www.w3.org/2000/01/rdf-schema#label> "source_uri" .
 <https://w3id.org/intigraph/quechua/ns#source_uri> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#sourcedAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#sourcedAt> <http://www.w3.org/2000/01/rdf-schema#comment> "Latest input instant across release, pin and role map." .
+<https://w3id.org/intigraph/quechua/ns#sourcedAt> <http://www.w3.org/2000/01/rdf-schema#comment> "The latest instant among the sources a SoftwareRequirement was read from (release, pin, role map). Orders the records of one member." .
 <https://w3id.org/intigraph/quechua/ns#sourcedAt> <http://www.w3.org/2000/01/rdf-schema#label> "sourcedAt" .
 <https://w3id.org/intigraph/quechua/ns#sourcedAt> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
 <https://w3id.org/intigraph/quechua/ns#src> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1937,7 +1932,7 @@
 <https://w3id.org/intigraph/quechua/ns#src> <http://www.w3.org/2000/01/rdf-schema#label> "src" .
 <https://w3id.org/intigraph/quechua/ns#src> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/intigraph/quechua/ns#stackRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/intigraph/quechua/ns#stackRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Role the host performs in the stack." .
+<https://w3id.org/intigraph/quechua/ns#stackRole> <http://www.w3.org/2000/01/rdf-schema#comment> "A role a host plays for the stack, which decides the members it needs. The assignment is deployment data. Not a role held by a person or agent." .
 <https://w3id.org/intigraph/quechua/ns#stackRole> <http://www.w3.org/2000/01/rdf-schema#label> "stackRole" .
 <https://w3id.org/intigraph/quechua/ns#stackRole> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/intigraph/quechua/ns#startedAt> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/prov#startedAtTime> .

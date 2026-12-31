@@ -1,0 +1,37 @@
+# Conforming lemmas in each status. Example records only; nothing loads them.
+@prefix iq:     <https://w3id.org/intigraph/quechua/ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix ex:     <https://example.org/lemma/> .
+
+ex:question a schema:Question ;
+    schema:text "What is the current decision about a topic?" .
+
+ex:reviewer a schema:Person ;
+    schema:name "Example Reviewer" .
+
+# A model drafted it and nobody has decided, so it names no decider.
+ex:proposed a iq:Lemma ;
+    schema:text "Every decision names the topic it is about." ;
+    iq:level "SHOULD" ;
+    iq:fromQuestion ex:question ;
+    iq:origin "model" ;
+    schema:creativeWorkStatus "proposed" .
+
+# Acceptance by a person leaves the origin unchanged.
+ex:accepted a iq:Lemma ;
+    schema:text "Every decision says what was chosen." ;
+    iq:level "MUST" ;
+    iq:fromQuestion ex:question ;
+    iq:enforcedBy ex:DecisionShape ;
+    iq:onPath ex:chose ;
+    iq:origin "model" ;
+    schema:creativeWorkStatus "accepted" ;
+    iq:decidedBy ex:reviewer .
+
+ex:rejected a iq:Lemma ;
+    schema:text "Every decision has a second reviewer." ;
+    iq:level "MAY" ;
+    iq:fromQuestion ex:question ;
+    iq:origin "person" ;
+    schema:creativeWorkStatus "rejected" ;
+    iq:decidedBy ex:reviewer .

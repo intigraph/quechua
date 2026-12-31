@@ -323,6 +323,7 @@ callRejectionReason	KEEP	none		why a Receipt rejected its call: validation, auth
 callsCommand	KEEP	none		the Command a CommandCall invokes
 commandName	KEEP	none		dotted interface.verb name of a Command
 competencyQuestion	KEEP	none		the question a Command must answer to load
+decidedBy	KEEP	none		who decided a record's status; prov:wasAttributedTo would say who produced it
 enforcedBy	KEEP	none		no public parent
 fromQuestion	KEEP	none		no public parent
 irreversible	KEEP	none		a Command declares it has no undo

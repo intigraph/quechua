@@ -1,0 +1,376 @@
+{
+  "both-on-and-outside-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [],
+    "added": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#onSearchedPath> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+    ]
+  },
+  "both-on-and-outside-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "complete-inventory": {
+    "conforms": true,
+    "from": "complete-inventory",
+    "removed": [],
+    "added": []
+  },
+  "copies-found-but-none-listed-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#copiesFound> \"0\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#copiesFound> \"2\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ]
+  },
+  "copies-found-but-none-listed-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  },
+  "copy-found-path-not-said-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"/usr/local/bin:/opt/bin:/usr/bin:/bin\" ."
+    ],
+    "added": []
+  },
+  "copy-found-path-not-said-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "copy-listed-but-none-found-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f> <https://w3id.org/intigraph/quechua/ns#copiesFound> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/b823e3f035773a9f> <https://w3id.org/intigraph/quechua/ns#copiesFound> \"0\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ]
+  },
+  "copy-listed-but-none-found-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "copy-without-a-path-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#installedPath> \"/usr/local/bin/tool\" ."
+    ],
+    "added": []
+  },
+  "copy-without-a-path-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "empty-path-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"/usr/local/bin:/opt/bin:/usr/bin:/bin\" ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"\" ."
+    ]
+  },
+  "empty-path-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  },
+  "inferred-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#sourceKind> \"observed\" ."
+    ],
+    "added": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#sourceKind> \"inferred\" ."
+    ]
+  },
+  "inferred-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "loose-pin-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#reviewedPin> \"1.9.0\" ."
+    ],
+    "added": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#reviewedPin> \"latest\" ."
+    ]
+  },
+  "loose-pin-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "naive-instant-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#requiredFrom> \"2026-12-10T00:00:00+00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ."
+    ],
+    "added": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#requiredFrom> \"2026-12-10T00:00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ."
+    ]
+  },
+  "naive-instant-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "neither-on-nor-outside-bad": {
+    "conforms": false,
+    "from": "program-outside-path",
+    "removed": [
+      "<https://example.org/stack/state/24f289d892b35b51/1> <https://w3id.org/intigraph/quechua/ns#onSearchedPath> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+    ],
+    "added": []
+  },
+  "neither-on-nor-outside-good": {
+    "conforms": true,
+    "from": "program-outside-path",
+    "removed": [],
+    "added": []
+  },
+  "no-count-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#copiesFound> \"0\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ],
+    "added": []
+  },
+  "no-count-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  },
+  "no-role-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#requiredOnRole> \"workstation\" ."
+    ],
+    "added": []
+  },
+  "no-role-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "no-source-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://example.org/installer/blob/cccccccccccccccccccccccccccccccccccccccc/pins.toml> .",
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://example.org/tool/1.10.0> ."
+    ],
+    "added": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://example.org/installer/blob/cccccccccccccccccccccccccccccccccccccccc/pins.toml> .",
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://example.org/tool/1.10.0> ."
+    ]
+  },
+  "no-source-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "nothing-found-path-not-said-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"/usr/local/bin:/opt/bin:/usr/bin:/bin\" ."
+    ],
+    "added": []
+  },
+  "nothing-found-path-not-said-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  },
+  "on-the-path-as-text-bad": {
+    "conforms": false,
+    "from": "program-outside-path",
+    "removed": [
+      "<https://example.org/stack/state/24f289d892b35b51/1> <https://w3id.org/intigraph/quechua/ns#onSearchedPath> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/24f289d892b35b51/1> <https://w3id.org/intigraph/quechua/ns#onSearchedPath> \"no\" ."
+    ]
+  },
+  "on-the-path-as-text-good": {
+    "conforms": true,
+    "from": "program-outside-path",
+    "removed": [],
+    "added": []
+  },
+  "on-the-path-at-position-zero-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#pathOrder> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#pathOrder> \"0\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ]
+  },
+  "on-the-path-at-position-zero-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "on-the-path-without-a-position-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#pathOrder> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ],
+    "added": []
+  },
+  "on-the-path-without-a-position-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "outside-the-path-with-a-position-bad": {
+    "conforms": false,
+    "from": "program-outside-path",
+    "removed": [],
+    "added": [
+      "<https://example.org/stack/state/24f289d892b35b51/1> <https://w3id.org/intigraph/quechua/ns#pathOrder> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ]
+  },
+  "outside-the-path-with-a-position-good": {
+    "conforms": true,
+    "from": "program-outside-path",
+    "removed": [],
+    "added": []
+  },
+  "pair-without-a-host-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/installation/box/tool> <https://w3id.org/intigraph/quechua/ns#installHost> <https://example.org/stack/host/box> ."
+    ],
+    "added": []
+  },
+  "pair-without-a-host-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "pair-without-a-member-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/installation/box/tool> <https://w3id.org/intigraph/quechua/ns#installMember> <https://example.org/stack/member/tool> ."
+    ],
+    "added": [
+      "<https://example.org/stack/installation/box/tool> <https://example.org/stack/x> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+    ]
+  },
+  "pair-without-a-member-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "path-as-a-list-of-iris-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"/usr/local/bin:/opt/bin:/usr/bin:/bin\" ."
+    ],
+    "added": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> <file:///usr/bin> ."
+    ]
+  },
+  "path-as-a-list-of-iris-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  },
+  "position-but-path-not-said-bad": {
+    "conforms": false,
+    "from": "program-on-path",
+    "removed": [
+      "<https://example.org/stack/state/b823e3f035773a9f/1> <https://w3id.org/intigraph/quechua/ns#onSearchedPath> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+    ],
+    "added": []
+  },
+  "position-but-path-not-said-good": {
+    "conforms": true,
+    "from": "program-on-path",
+    "removed": [],
+    "added": []
+  },
+  "result-of-each-kind": {
+    "conforms": true,
+    "from": "result-of-each-kind",
+    "removed": [],
+    "added": []
+  },
+  "tag-instead-of-version-bad": {
+    "conforms": false,
+    "from": "requirement",
+    "removed": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#releasedVersion> \"1.10.0\" ."
+    ],
+    "added": [
+      "<https://example.org/stack/requirement/tool/4c3f5973adc86946ba6cf7382723956b> <https://w3id.org/intigraph/quechua/ns#releasedVersion> \"v1.10.0\" ."
+    ]
+  },
+  "tag-instead-of-version-good": {
+    "conforms": true,
+    "from": "requirement",
+    "removed": [],
+    "added": []
+  },
+  "two-orders-in-one-state-bad": {
+    "conforms": false,
+    "from": "program-absent",
+    "removed": [],
+    "added": [
+      "<https://example.org/stack/state/4ccfb9f800720899> <https://w3id.org/intigraph/quechua/ns#searchedPath> \"/bin:/usr/bin\" ."
+    ]
+  },
+  "two-orders-in-one-state-good": {
+    "conforms": true,
+    "from": "program-absent",
+    "removed": [],
+    "added": []
+  }
+}

@@ -54,9 +54,15 @@ quechua:GovernedPerson rdfs:subClassOf schema:Person .
 
 quechua:GovernedSchedule rdfs:subClassOf schema:Schedule .
 
+quechua:HostProgramPair rdfs:subClassOf prov:Entity .
+
 quechua:Incident rdfs:subClassOf prov:Activity .
 
 quechua:IncidentClass rdfs:subClassOf quechua:FailureKnowledge .
+
+quechua:InstallState rdfs:subClassOf prov:Entity .
+
+quechua:InstalledCopy rdfs:subClassOf schema:SoftwareApplication .
 
 quechua:InstructionFragment rdfs:subClassOf prov:Entity .
 
@@ -94,6 +100,10 @@ quechua:ScheduledJob rdfs:subClassOf schema:Action .
 
 quechua:Selector rdfs:subClassOf prov:Entity .
 
+quechua:SoftwareRequirement rdfs:subClassOf prov:Entity .
+
+quechua:StackMember rdfs:subClassOf schema:SoftwareApplication .
+
 quechua:Step rdfs:subClassOf schema:Action .
 
 quechua:Trajectory rdfs:subClassOf prov:Entity .
@@ -116,9 +126,13 @@ quechua:WorkflowRun rdfs:subClassOf prov:Activity .
 
 quechua:hasInstructionFragment rdfs:subPropertyOf dcterms:hasPart .
 
+quechua:installedCopy rdfs:subPropertyOf dcterms:hasPart .
+
 quechua:issuedBy skos:closeMatch cred:issuer .
 
 quechua:refines rdfs:subPropertyOf prov:wasRevisionOf .
+
+quechua:requirementFor rdfs:subPropertyOf dcterms:subject .
 
 quechua:result skos:closeMatch sosa:hasResult .
 

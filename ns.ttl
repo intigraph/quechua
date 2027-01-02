@@ -74,6 +74,7 @@
 <https://scbrown.github.io/quechua/ns#Host> a rdfs:Class ; rdfs:label "Host" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://scbrown.github.io/quechua/ns#Incident> a rdfs:Class ; rdfs:label "Incident" .
 <https://scbrown.github.io/quechua/ns#IncidentClass> a rdfs:Class ; rdfs:label "IncidentClass" .
+<https://scbrown.github.io/quechua/ns#InstructionFragment> a rdfs:Class ; rdfs:label "InstructionFragment" .
 <https://scbrown.github.io/quechua/ns#InternalIdentifierPattern> a rdfs:Class ; rdfs:label "InternalIdentifierPattern" .
 <https://scbrown.github.io/quechua/ns#KnowledgeCertificationSeal> a rdfs:Class ; rdfs:label "KnowledgeCertificationSeal" .
 <https://scbrown.github.io/quechua/ns#LXCContainer> a rdfs:Class ; rdfs:label "LXCContainer" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
@@ -282,6 +283,7 @@
 <https://scbrown.github.io/quechua/ns#guardsProducer> a rdf:Property ; rdfs:label "guardsProducer" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://scbrown.github.io/quechua/ns#hasCrewSlot> a rdf:Property ; rdfs:label "hasCrewSlot" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
 <https://scbrown.github.io/quechua/ns#hasExtension> a rdf:Property ; rdfs:label "hasExtension" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .
+<https://scbrown.github.io/quechua/ns#hasInstructionFragment> a rdf:Property ; rdfs:label "hasInstructionFragment" .
 <https://scbrown.github.io/quechua/ns#hasRole> a rdf:Property ; rdfs:label "hasRole" ; owl:deprecated true ; dcterms:isReplacedBy <http://www.w3.org/ns/org#role> .
 <https://scbrown.github.io/quechua/ns#hasStep> a rdf:Property ; rdfs:label "hasStep" ; owl:deprecated true ; dcterms:isReplacedBy <https://schema.org/step> .
 <https://scbrown.github.io/quechua/ns#hash> a rdf:Property ; rdfs:label "hash" ; owl:deprecated true ; rdfs:comment "Deprecated: homelab- or tool-specific, outside the public profile. No public replacement; it remains in the private ontology it came from." .

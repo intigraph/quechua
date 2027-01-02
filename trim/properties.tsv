@@ -355,3 +355,4 @@ installedCopy	KEEP	subPropertyOf	dcterms:hasPart	Copy found in this inventory.
 installedPath	KEEP	none		Absolute filesystem path of the executable.
 onSearchedPath	KEEP	none		Whether the containing directory occurs on the searched PATH.
 pathOrder	KEEP	none		One-based rank among copies on PATH in lookup order.
+hasInstructionFragment	KEEP	subPropertyOf	dcterms:hasPart	identifies the parts to assemble as instructions

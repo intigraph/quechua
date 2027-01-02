@@ -1,0 +1,23 @@
+@prefix ex: <https://example.org/instructions/> .
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+
+ex:card a schema:DigitalDocument ;
+    dcterms:title "Review instructions" ;
+    q:hasInstructionFragment ex:overview, ex:review .
+
+ex:overview a q:InstructionFragment ;
+    q:scopeKind "fleet" ;
+    schema:position 1 ;
+    rdf:value "Consult the current process rules before starting work." ;
+    prov:wasDerivedFrom ex:processPolicy .
+
+ex:review a q:InstructionFragment ;
+    q:scopeKind "role" ;
+    q:selector "reviewer" ;
+    schema:position 2 ;
+    rdf:value "Use the review checklist for the selected change." ;
+    prov:wasDerivedFrom ex:reviewPolicy .

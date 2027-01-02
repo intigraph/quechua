@@ -64,6 +64,8 @@ quechua:InstallState rdfs:subClassOf prov:Entity .
 
 quechua:InstalledCopy rdfs:subClassOf schema:SoftwareApplication .
 
+quechua:InstructionFragment rdfs:subClassOf prov:Entity .
+
 quechua:InternalIdentifierPattern rdfs:subClassOf quechua:TextRule .
 
 quechua:KnowledgeCertificationSeal skos:closeMatch cred:VerifiableCredential .
@@ -121,6 +123,8 @@ quechua:VerifierRegistration rdfs:subClassOf prov:Entity .
 quechua:WorkflowDefinition rdfs:subClassOf prov:Plan .
 
 quechua:WorkflowRun rdfs:subClassOf prov:Activity .
+
+quechua:hasInstructionFragment rdfs:subPropertyOf dcterms:hasPart .
 
 quechua:installedCopy rdfs:subPropertyOf dcterms:hasPart .
 

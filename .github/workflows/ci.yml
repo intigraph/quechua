@@ -46,6 +46,8 @@ jobs:
         run: uv run --locked --script scripts/check_feedback_profile.py
       - name: Validate instruction fragments and refusal messages
         run: uv run --locked --script scripts/check_instruction_fragments_profile.py
+      - name: Validate opt-in work levels and job orders
+        run: uv run --locked --script scripts/check_seed_levels_profile.py
       - name: Validate capability admission profile and source parity
         run: uv run --locked --script scripts/check_capability_profile.py
       - name: Validate recruitment profile and additive refusal controls

@@ -1,0 +1,46 @@
+@prefix q: <https://w3id.org/intigraph/quechua/ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/work/> .
+
+ex:epic a schema:Action ;
+    q:workLevel "epic" ;
+    q:outcome "Readers can navigate the manual offline." ;
+    q:doneWhen "Every chapter is reachable from the local index." .
+
+ex:design a schema:Action ;
+    q:workLevel "design" ;
+    dcterms:references ex:links .
+
+ex:links a q:Decision ; schema:text "Use relative links throughout the manual." .
+
+ex:spec a schema:Action ;
+    q:workLevel "specification" ;
+    q:hasRequirement ex:index, ex:back .
+
+ex:index a q:Requirement ;
+    schema:text "The index links to every chapter." ;
+    q:check "Compare link destinations with the chapter list." .
+
+ex:back a q:Requirement ;
+    schema:text "Each chapter links back to the index." ;
+    q:check "Follow the return link from every chapter." .
+
+ex:task a schema:Action ;
+    q:workLevel "task" ;
+    q:goal "Add the missing index entry." ;
+    q:satisfies ex:index ;
+    q:before "The index lists four of five chapters." ;
+    q:check "Open all five chapters from the index offline." ;
+    q:doneAt "install" ;
+    q:jobOrder ex:edit, ex:review .
+
+ex:edit a q:JobOrder ;
+    q:endsWith "draft pull request" ;
+    q:expectedPath "docs/index.html" ;
+    q:mustNot "Do not rename chapters." ;
+    q:givenFact "The fifth chapter is in appendix.html." ;
+    dcterms:requires ex:spec ;
+    dcterms:references ex:links .
+
+ex:review a q:JobOrder ; q:endsWith "report" .

@@ -520,3 +520,18 @@
 <https://scbrown.github.io/quechua/ns#installedPath> a rdf:Property ; rdfs:label "installedPath" ; rdfs:range <http://www.w3.org/2001/XMLSchema#string> ; rdfs:comment "Absolute path of the copy on its host." .
 <https://scbrown.github.io/quechua/ns#onSearchedPath> a rdf:Property ; rdfs:label "onSearchedPath" ; rdfs:range <http://www.w3.org/2001/XMLSchema#boolean> ; rdfs:comment "Whether the copy is in a folder of its InstallState's searchedPath. False means installed, but not found when that job calls the program by name." .
 <https://scbrown.github.io/quechua/ns#pathOrder> a rdf:Property ; rdfs:label "pathOrder" ; rdfs:range <http://www.w3.org/2001/XMLSchema#integer> ; rdfs:comment "Position among the copies on the searched PATH: 1 is the copy that runs when the program is called by name. A copy outside that PATH has none." .
+<https://scbrown.github.io/quechua/ns#JobOrder> a rdfs:Class ; rdfs:label "JobOrder" ; rdfs:comment "Instructions for a single job on a work item." .
+<https://scbrown.github.io/quechua/ns#workLevel> a rdf:Property ; rdfs:label "workLevel" ; rdfs:comment "Planning level of a work item, independent of its issue type." .
+<https://scbrown.github.io/quechua/ns#doneWhen> a rdf:Property ; rdfs:label "doneWhen" ; rdfs:comment "Measurable condition for an epic to be complete." .
+<https://scbrown.github.io/quechua/ns#hasRequirement> a rdf:Property ; rdfs:label "hasRequirement" ; rdfs:comment "Requirement defined by a specification." .
+<https://scbrown.github.io/quechua/ns#goal> a rdf:Property ; rdfs:label "goal" ; rdfs:comment "Intended objective of a task." .
+<https://scbrown.github.io/quechua/ns#check> a rdf:Property ; rdfs:label "check" ; rdfs:comment "Test that demonstrates whether a task or requirement is satisfied." .
+<https://scbrown.github.io/quechua/ns#before> a rdf:Property ; rdfs:label "before" ; rdfs:comment "Measured state before work begins." .
+<https://scbrown.github.io/quechua/ns#doneAt> a rdf:Property ; rdfs:label "doneAt" ; rdfs:comment "Milestone at which the item can close." .
+<https://scbrown.github.io/quechua/ns#satisfies> a rdf:Property ; rdfs:label "satisfies" ; rdfs:comment "Requirement that the task fulfills." .
+<https://scbrown.github.io/quechua/ns#requirementText> a rdf:Property ; rdfs:label "requirementText" ; rdfs:comment "Requirement stated directly on a standalone task." .
+<https://scbrown.github.io/quechua/ns#jobOrder> a rdf:Property ; rdfs:label "jobOrder" ; rdfs:comment "Order describing one job on this item." .
+<https://scbrown.github.io/quechua/ns#endsWith> a rdf:Property ; rdfs:label "endsWith" ; rdfs:comment "Deliverable that ends this job." .
+<https://scbrown.github.io/quechua/ns#expectedPath> a rdf:Property ; rdfs:label "expectedPath" ; rdfs:comment "File path expected to change in the job." .
+<https://scbrown.github.io/quechua/ns#mustNot> a rdf:Property ; rdfs:label "mustNot" ; rdfs:comment "Action prohibited during the job." .
+<https://scbrown.github.io/quechua/ns#givenFact> a rdf:Property ; rdfs:label "givenFact" ; rdfs:comment "Fact supplied to the job by the author." .

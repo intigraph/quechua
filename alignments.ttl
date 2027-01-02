@@ -68,6 +68,8 @@ quechua:InstructionFragment rdfs:subClassOf prov:Entity .
 
 quechua:InternalIdentifierPattern rdfs:subClassOf quechua:TextRule .
 
+quechua:JobOrder rdfs:subClassOf prov:Plan .
+
 quechua:KnowledgeCertificationSeal skos:closeMatch cred:VerifiableCredential .
 
 quechua:Lemma rdfs:subClassOf prov:Entity .
@@ -124,19 +126,47 @@ quechua:WorkflowDefinition rdfs:subClassOf prov:Plan .
 
 quechua:WorkflowRun rdfs:subClassOf prov:Activity .
 
+quechua:before rdfs:subPropertyOf schema:description .
+
+quechua:check rdfs:subPropertyOf schema:description .
+
+quechua:doneAt rdfs:subPropertyOf schema:category .
+
+quechua:doneWhen rdfs:subPropertyOf schema:description .
+
+quechua:endsWith rdfs:subPropertyOf schema:category .
+
+quechua:expectedPath rdfs:subPropertyOf schema:description .
+
+quechua:givenFact rdfs:subPropertyOf schema:description .
+
+quechua:goal rdfs:subPropertyOf schema:description .
+
 quechua:hasInstructionFragment rdfs:subPropertyOf dcterms:hasPart .
+
+quechua:hasRequirement rdfs:subPropertyOf dcterms:hasPart .
 
 quechua:installedCopy rdfs:subPropertyOf dcterms:hasPart .
 
 quechua:issuedBy skos:closeMatch cred:issuer .
 
+quechua:jobOrder rdfs:subPropertyOf dcterms:relation .
+
+quechua:mustNot rdfs:subPropertyOf schema:description .
+
 quechua:refines rdfs:subPropertyOf prov:wasRevisionOf .
 
 quechua:requirementFor rdfs:subPropertyOf dcterms:subject .
 
+quechua:requirementText rdfs:subPropertyOf schema:text .
+
 quechua:result skos:closeMatch sosa:hasResult .
 
+quechua:satisfies rdfs:subPropertyOf dcterms:relation .
+
 quechua:triggered_by rdfs:subPropertyOf prov:wasInformedBy .
+
+quechua:workLevel rdfs:subPropertyOf schema:category .
 
 quechua:Commit rdfs:subClassOf prov:Entity .
 

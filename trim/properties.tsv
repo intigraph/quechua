@@ -356,3 +356,17 @@ installedPath	KEEP	none		Absolute filesystem path of the executable.
 onSearchedPath	KEEP	none		Whether the containing directory occurs on the searched PATH.
 pathOrder	KEEP	none		One-based rank among copies on PATH in lookup order.
 hasInstructionFragment	KEEP	subPropertyOf	dcterms:hasPart	identifies the parts to assemble as instructions
+workLevel	KEEP	subPropertyOf	schema:category	Planning level of a work item, independent of its issue type.
+doneWhen	KEEP	subPropertyOf	schema:description	Measurable condition for an epic to be complete.
+hasRequirement	KEEP	subPropertyOf	dcterms:hasPart	Requirement defined by a specification.
+goal	KEEP	subPropertyOf	schema:description	Intended objective of a task.
+check	KEEP	subPropertyOf	schema:description	Test that demonstrates whether a task or requirement is satisfied.
+before	KEEP	subPropertyOf	schema:description	Measured state before work begins.
+doneAt	KEEP	subPropertyOf	schema:category	Milestone at which the item can close.
+satisfies	KEEP	subPropertyOf	dcterms:relation	Requirement that the task fulfills.
+requirementText	KEEP	subPropertyOf	schema:text	Requirement stated directly on a standalone task.
+jobOrder	KEEP	subPropertyOf	dcterms:relation	Order describing one job on this item.
+endsWith	KEEP	subPropertyOf	schema:category	Deliverable that ends this job.
+expectedPath	KEEP	subPropertyOf	schema:description	File path expected to change in the job.
+mustNot	KEEP	subPropertyOf	schema:description	Action prohibited during the job.
+givenFact	KEEP	subPropertyOf	schema:description	Fact supplied to the job by the author.
